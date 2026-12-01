@@ -28,7 +28,7 @@ RUN apt-get update && apt-get install -y \
   xdg-utils
 
 # Install Node, Yarn (but don't set version berry yet - that creates package.json in cwd)
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x -o nodesource_setup.sh \
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x -o nodesource_setup.sh \
   && bash nodesource_setup.sh \
   && apt-get install -y nodejs \
   && npm i -g corepack \

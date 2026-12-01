@@ -10,11 +10,11 @@ RUN apt-get update && apt-get -y -o Dpkg::Options::="--force-confold" install \
 
 RUN gem install grpc-tools
 
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x -o nodesource_setup.sh \
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x -o nodesource_setup.sh \
   && bash nodesource_setup.sh \
   && apt-get -y -o Dpkg::Options::="--force-confold" install nodejs \
   && npm i -g ts-protoc-gen --force \
-  && npm i -g protoc-gen-js@3.21.4-4
+  && npm i -g protoc-gen-js@4.0.3
 
 RUN PROTOC_ZIP=protoc-28.0-linux-x86_64.zip \
   && curl -OL https://github.com/protocolbuffers/protobuf/releases/download/v28.0/$PROTOC_ZIP \

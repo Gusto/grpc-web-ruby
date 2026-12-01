@@ -1507,10 +1507,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"google-protobuf@npm:^3.21.4":
-  version: 3.21.4
-  resolution: "google-protobuf@npm:3.21.4"
-  checksum: 10c0/28f2800f7fe1a8fc55eb58ba76e158268407bfb3b90646eaf8a177dd92a2e522459b773f8132ae546e60ac3b6f5947557a1cf3d963a05bb594f43bcde640f54f
+"google-protobuf@npm:^4.0.3":
+  version: 4.0.3
+  resolution: "google-protobuf@npm:4.0.3"
+  checksum: 10c0/a11d47784da4f773d6611bd8d7d8e7efaefb3e444e1d41291ef5318f6d54bdee7755a39f1e5666e3082d77a6e183866eaf7d3e5a169cad4a96cb100f3a0aa377
   languageName: node
   linkType: hard
 
@@ -1552,7 +1552,7 @@ __metadata:
   resolution: "grpc-web-commonjs-example@workspace:."
   dependencies:
     browserify: "npm:^17.0.1"
-    google-protobuf: "npm:^3.21.4"
+    google-protobuf: "npm:^4.0.3"
     grpc-web: "npm:^1.5.0"
     grpc-web-node-http-transport: "npm:^0.0.1"
     webpack: "npm:^5.99.5"
