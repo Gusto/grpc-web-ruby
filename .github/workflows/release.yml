@@ -20,7 +20,6 @@ jobs:
         uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           bundler-cache: true
-          ruby-version: ruby
 
       # Release
-      - uses: rubygems/release-gem@v1.5.0
+      - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
