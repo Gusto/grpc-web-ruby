@@ -20,3 +20,16 @@ updates:
           - "*"
     cooldown:
       default-days: 7
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/spec/js-client-src"
+      - "/spec/node-client"
+    schedule:
+      interval: "monthly"
+    groups:
+      npm:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 7
