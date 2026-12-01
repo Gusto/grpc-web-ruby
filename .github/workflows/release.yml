@@ -16,10 +16,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Ruby
         uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
-        with:
-          bundler-cache: true
+
+      # Not bundler-cache: the release would restore gems from a cache that CI runs on master write.
+      - name: Install gems
+        run: bundle install
+        env:
+          BUNDLE_FROZEN: "true"
 
       # Release
       - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
