@@ -21,7 +21,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
 
-      # Not bundler-cache: the release would restore gems from a cache that CI runs on master write.
+      # Not bundler-cache: the release would restore gems from a cache that CI runs on main write.
       - name: Install gems
         run: bundle install
         env:
