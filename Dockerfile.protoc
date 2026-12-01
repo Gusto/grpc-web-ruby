@@ -1,11 +1,10 @@
-FROM namely/protoc-all:latest
+FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Base image is end-of-life Debian 11: its NodeSource node_18.x source 404s and its packages moved to archive.debian.org.
-RUN rm -f /etc/apt/sources.list.d/nodesource.list \
-  && sed -i 's|http://deb.debian.org/debian|http://archive.debian.org/debian|g' /etc/apt/sources.list \
-  && apt-get update && apt-get -y -o Dpkg::Options::="--force-confold" install \
+RUN apt-get update && apt-get -y -o Dpkg::Options::="--force-confold" install \
+  ca-certificates \
+  curl \
   unzip \
   ruby
 
@@ -14,7 +13,6 @@ RUN gem install grpc-tools
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x -o nodesource_setup.sh \
   && bash nodesource_setup.sh \
   && apt-get -y -o Dpkg::Options::="--force-confold" install nodejs \
-  && npm i -g npm \
   && npm i -g ts-protoc-gen --force \
   && npm i -g protoc-gen-js
 
