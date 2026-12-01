@@ -3,10 +3,10 @@
   "private": true,
   "license": "MIT",
   "devDependencies": {
-    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/exec": "^7.0.3",
-    "@semantic-release/git": "^10.0.1",
-    "semantic-release": "^24.2.3"
+    "@semantic-release/git": "^11.0.1",
+    "semantic-release": "^26.0.1"
   },
   "scripts": {
     "semantic-release": "semantic-release"
