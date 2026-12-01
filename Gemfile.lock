@@ -131,7 +131,7 @@ GEM
       lint_roller (~> 1.1)
       rubocop (~> 1.81)
     ruby-progressbar (1.13.0)
-    rubyzip (3.2.2)
+    rubyzip (3.4.0)
     selenium-webdriver (4.39.0)
       base64 (~> 0.2)
       logger (~> 1.4)
