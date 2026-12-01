@@ -34,8 +34,16 @@ updates:
     schedule:
       interval: "monthly"
     groups:
+      # Dockerfile.protoc installs the protoc-gen-js version that both clients lock for
+      # google-protobuf, and fails if they differ. group-by bumps it in one PR across directories.
+      google-protobuf:
+        group-by: dependency-name
+        patterns:
+          - "google-protobuf"
       npm:
         patterns:
           - "*"
+        exclude-patterns:
+          - "google-protobuf"
     cooldown:
       default-days: 7
