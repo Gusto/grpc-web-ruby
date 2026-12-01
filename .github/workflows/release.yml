@@ -28,4 +28,6 @@ jobs:
           BUNDLE_FROZEN: "true"
 
       # Release
-      - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
+      # v1.5.0 and later call configure-rubygems-credentials v2.2.0, which the org's
+      # allowed-actions list doesn't include. v1.4.x calls the allowed v2.1.0.
+      - uses: rubygems/release-gem@5c53f5308233b7c0f47411f0471b3faae6fa57b2 # v1.4.2
