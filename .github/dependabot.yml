@@ -1,4 +1,6 @@
 version: 2
+# Groups apply to version updates unless they say applies-to: security-updates. The
+# *-security groups combine security updates into grouped PRs instead of one PR per package.
 updates:
   - package-ecosystem: "bundler"
     directory: "/"
@@ -6,6 +8,10 @@ updates:
       interval: "monthly"
     groups:
       bundler:
+        patterns:
+          - "*"
+      bundler-security:
+        applies-to: security-updates
         patterns:
           - "*"
     cooldown:
@@ -16,6 +22,10 @@ updates:
       interval: "monthly"
     groups:
       github-actions:
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: security-updates
         patterns:
           - "*"
     # Versions the org's allowed-actions list doesn't permit. They fail at startup, and a
@@ -44,5 +54,9 @@ updates:
           - "*"
         exclude-patterns:
           - "google-protobuf"
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
     cooldown:
       default-days: 7
