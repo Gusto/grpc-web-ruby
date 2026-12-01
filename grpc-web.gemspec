@@ -8,8 +8,8 @@ require 'grpc_web/version'
 Gem::Specification.new do |spec|
   spec.name          = 'grpc-web'
   spec.version       = GRPCWeb::VERSION
-  spec.authors       = ['James Shkolnik']
-  spec.email         = ['js@gusto.com']
+  spec.authors       = ['Gusto Open Source']
+  spec.email         = ['open-source@gusto.com']
 
   spec.summary       = 'Host gRPC-Web endpoints for Ruby gRPC services in a Rack or Rails app' \
                        '(over HTTP/1.1). Client included.'

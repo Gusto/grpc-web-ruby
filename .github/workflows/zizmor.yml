@@ -1,0 +1,29 @@
+name: GitHub Actions Security Analysis
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: ["**"]
+
+permissions: {}
+
+jobs:
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run zizmor
+        # The org's allowed-actions list has the literal ref zizmorcore/zizmor-action@v0.6.1 only.
+        # Any other ref fails at startup, including v0.6.1's commit SHA.
+        uses: zizmorcore/zizmor-action@v0.6.1 # zizmor: ignore[unpinned-uses]
+        with:
+          # Annotations rather than a code-scanning upload: the org's IP allow list blocks the
+          # upload's API calls from GitHub-hosted runners. This mode fails the job on any finding.
+          advanced-security: false
+          annotations: true

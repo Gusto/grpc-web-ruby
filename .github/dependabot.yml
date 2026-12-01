@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      bundler:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    # Versions the org's allowed-actions list doesn't permit. They fail at startup, and a
+    # startup failure adds no check to the PR, so the bump would look green.
+    ignore:
+      - dependency-name: "zizmorcore/zizmor-action"
+      - dependency-name: "rubygems/release-gem"
+        versions: [">= 1.5.0"]
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/spec/js-client-src"
+      - "/spec/node-client"
+    schedule:
+      interval: "monthly"
+    groups:
+      # Dockerfile.protoc installs the protoc-gen-js version that both clients lock for
+      # google-protobuf, and fails if they differ. group-by bumps it in one PR across directories.
+      google-protobuf:
+        group-by: dependency-name
+        patterns:
+          - "google-protobuf"
+      npm:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "google-protobuf"
+    cooldown:
+      default-days: 7

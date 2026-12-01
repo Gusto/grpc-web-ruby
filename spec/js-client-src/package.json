@@ -4,7 +4,7 @@
   "description": "gRPC-Web CommonJS client example",
   "license": "Apache-2.0",
   "dependencies": {
-    "google-protobuf": "^3.21.4",
+    "google-protobuf": "^4.0.3",
     "grpc-web": "^1.5.0",
     "grpc-web-node-http-transport": "^0.0.1"
   },
