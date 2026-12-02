@@ -49,7 +49,7 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
   end
   let(:server_host) { Socket.gethostname }
   let(:test_page) { "http://#{server_host}:#{server.port}/js-client/test.html" }
-  let(:name) { "James\u1f61d" }
+  let(:name) { "James\u{1f61d}" }
 
   # We need to poll for the result since JS client calls are executed async
   def poll_for_js_result(script)

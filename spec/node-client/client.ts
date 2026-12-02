@@ -7,7 +7,7 @@ import {HelloRequest, EmptyRequest} from './pb-ts/hello_pb';
 // Required for grpc-web in a NodeJS environment (vs. browser)
 grpc.setDefaultTransport(NodeHttpTransport());
 
-// Usage: node client.js http://server:port nameParam username password
+// Usage: node dist/client.js http://server:port grpcMethod username password name
 const serverUrl = process.argv[2];
 const grpcMethod = process.argv[3];
 const username = process.argv[4];

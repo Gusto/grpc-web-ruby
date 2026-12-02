@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.authors       = ["Gusto Open Source"]
   spec.email         = ["open-source@gusto.com"]
 
-  spec.summary       = "Host gRPC-Web endpoints for Ruby gRPC services in a Rack or Rails app" \
+  spec.summary       = "Host gRPC-Web endpoints for Ruby gRPC services in a Rack or Rails app " \
                        "(over HTTP/1.1). Client included."
   spec.description   = spec.summary
   spec.homepage      = "https://github.com/gusto/grpc-web-ruby"

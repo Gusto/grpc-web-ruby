@@ -18,7 +18,7 @@ RSpec.describe "connecting to an envoy server from a ruby client", type: :featur
   let(:service) { TestHelloService }
   let(:client_url) { "http://envoy:8080" }
   let(:client) { GRPCWeb::Client.new(client_url, HelloService::Service) }
-  let(:name) { "Jamesasdfas\u1f61ddfasdfas" }
+  let(:name) { "Jamesasdfas\u{1f61d}dfasdfas" }
 
   it "returns the expected response from the service" do
     result = client.say_hello(name:)

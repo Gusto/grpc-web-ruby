@@ -8,7 +8,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_26.x -o nodesource_setup.sh \
   && corepack enable \
   && corepack prepare yarn
 
-# Setup project home directory
+# Set up the project home directory
 RUN mkdir /app
 WORKDIR /app
 
