@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# What https://deb.nodesource.com/setup_26.x does, but with apt-get: apt warns when scripted.
+# What NodeSource's setup_<major>.x script does, but with apt-get: apt warns when scripted.
 set -euo pipefail
 
 NODE_MAJOR=26
