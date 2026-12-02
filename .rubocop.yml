@@ -1,43 +1,47 @@
-plugins: rubocop-rspec
 inherit_from: .rubocop_todo.yml
+
+inherit_mode:
+  merge:
+    - Exclude
+    - Include
+
+inherit_gem:
+  rubocop-gusto:
+    - config/default.yml
+
+plugins:
+  - rubocop-gusto
 
 AllCops:
   Exclude:
-    - 'spec/pb-ruby/goodbye_pb.rb'
+    - 'spec/pb-ruby/**/*'
     - vendor/bundle/**/*
 
-Style/TrailingCommaInArguments:
-  Enabled: true
-  EnforcedStyleForMultiline: consistent_comma
-Style/TrailingCommaInArrayLiteral:
-  Enabled: true
-  EnforcedStyleForMultiline: consistent_comma
-Style/TrailingCommaInHashLiteral:
-  Enabled: true
-  EnforcedStyleForMultiline: consistent_comma
-Style/ConditionalAssignment:
-  EnforcedStyle: assign_inside_condition
-  IncludeTernaryExpressions: false
-Style/ClassAndModuleChildren:
-  EnforcedStyle: compact
-  AutoCorrect: true
-Style/GuardClause:
-  MinBodyLength: 4
+# rubocop-gusto disables the cops below that set Enabled: true. This repo keeps them, with its
+# existing limits.
 
-Layout/LineLength:
-  Max: 100
 Layout/FirstArrayElementIndentation:
   EnforcedStyle: consistent
 
-Metrics/MethodLength:
-  Enabled: false
-Metrics/BlockLength:
-  Enabled: false
+Layout/LineLength:
+  Enabled: true
+  Max: 100
+
 Metrics/AbcSize:
   Enabled: false
+
+Metrics/BlockLength:
+  Enabled: false
+
 Metrics/CyclomaticComplexity:
+  Enabled: true
   Max: 13
+
+Metrics/MethodLength:
+  Enabled: false
+
 Metrics/PerceivedComplexity:
+  Enabled: true
   Max: 13
 
 Naming/FileName:
@@ -55,9 +59,51 @@ RSpec/ContextWording:
     - after
     - because
     - and
-RSpec/MultipleExpectations:
-  Max: 2
+
 RSpec/ExampleLength:
+  Enabled: true
   Max: 15
+
+RSpec/MultipleExpectations:
+  Enabled: true
+  Max: 2
+
 RSpec/NestedGroups:
+  Enabled: true
   Max: 5
+
+RSpec/NotToNot:
+  Enabled: true
+
+# This repo does not use Sorbet.
+Sorbet:
+  Enabled: false
+
+Style/ClassAndModuleChildren:
+  Enabled: true
+  EnforcedStyle: compact
+  AutoCorrect: true
+
+Style/ConditionalAssignment:
+  EnforcedStyle: assign_inside_condition
+  IncludeTernaryExpressions: false
+
+Style/GuardClause:
+  Enabled: true
+  MinBodyLength: 4
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes
+
+Style/TrailingCommaInArguments:
+  Enabled: true
+  EnforcedStyleForMultiline: consistent_comma
+
+Style/TrailingCommaInArrayLiteral:
+  Enabled: true
+  EnforcedStyleForMultiline: consistent_comma
+
+Style/TrailingCommaInHashLiteral:
+  Enabled: true
+  EnforcedStyleForMultiline: consistent_comma

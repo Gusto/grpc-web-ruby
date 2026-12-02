@@ -1,20 +1,20 @@
 # frozen_string_literal: true
 
-pb_path = File.expand_path('pb-ruby', __dir__)
-lib = File.expand_path('../lib', __dir__)
+pb_path = File.expand_path("pb-ruby", __dir__)
+lib = File.expand_path("../lib", __dir__)
 $LOAD_PATH.unshift(pb_path) unless $LOAD_PATH.include?(pb_path)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
-require 'simplecov'
+require "simplecov"
 SimpleCov.start
 
-require 'pry'
-require 'rspec'
-require 'webmock/rspec'
-require 'grpc-web'
-require 'grpc_web/client/client'
+require "pry"
+require "rspec"
+require "webmock/rspec"
+require "grpc-web"
+require "grpc_web/client/client"
 
-Dir[File.expand_path('./support/**/*.rb', __dir__)].each { require it }
+Dir[File.expand_path("./support/**/*.rb", __dir__)].each { require it }
 
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate
@@ -80,7 +80,7 @@ RSpec.configure do |config|
     # Use the documentation formatter for detailed output,
     # unless a formatter has already been configured
     # (e.g. via a command-line flag).
-    config.default_formatter = 'doc'
+    config.default_formatter = "doc"
   end
 
   # Print the 10 slowest examples and example groups at the

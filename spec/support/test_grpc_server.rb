@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require 'grpc'
+require "grpc"
 
 # Used to build a Rack app hosting the HelloService for integration testing.
 class TestGRPCServer < ::GRPC::RpcServer
@@ -8,7 +8,7 @@ class TestGRPCServer < ::GRPC::RpcServer
 
   def initialize(service)
     super()
-    add_http2_port('0.0.0.0:9090', :this_port_is_insecure)
+    add_http2_port("0.0.0.0:9090", :this_port_is_insecure)
     handle(service)
   end
 

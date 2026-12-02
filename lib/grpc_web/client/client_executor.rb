@@ -1,20 +1,20 @@
 # frozen_string_literal: true
 
-require 'json'
-require 'net/http'
+require "json"
+require "net/http"
 
-require 'grpc/errors'
-require 'grpc_web/content_types'
-require 'grpc_web/message_framing'
+require "grpc/errors"
+require "grpc_web/content_types"
+require "grpc_web/message_framing"
 
 # Client execution concerns
 module GRPCWeb::ClientExecutor
   class << self
     include ::GRPCWeb::ContentTypes
 
-    GRPC_STATUS_HEADER = 'grpc-status'
-    GRPC_MESSAGE_HEADER = 'grpc-message'
-    GRPC_HEADERS = %W[x-grpc-web #{GRPC_STATUS_HEADER} #{GRPC_MESSAGE_HEADER}].freeze
+    GRPC_STATUS_HEADER = "grpc-status"
+    GRPC_MESSAGE_HEADER = "grpc-message"
+    GRPC_HEADERS = %W(x-grpc-web #{GRPC_STATUS_HEADER} #{GRPC_MESSAGE_HEADER}).freeze
 
     def request(uri, rpc_desc, params = {}, metadata = {})
       req_proto = rpc_desc.input.new(params)
@@ -31,8 +31,8 @@ module GRPCWeb::ClientExecutor
 
     def request_headers(metadata)
       {
-        'Accept' => PROTO_CONTENT_TYPE,
-        'content-type' => PROTO_CONTENT_TYPE,
+        "Accept" => PROTO_CONTENT_TYPE,
+        "content-type" => PROTO_CONTENT_TYPE,
       }.merge(metadata[:metadata] || {})
     end
 
@@ -42,10 +42,10 @@ module GRPCWeb::ClientExecutor
       request.basic_auth uri.user, uri.password if uri.userinfo
 
       begin
-        Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+        Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == "https") do |http|
           http.request(request)
         end
-      rescue StandardError => e
+      rescue => e
         raise ::GRPC::Unavailable, e.message
       end
     end
@@ -54,7 +54,7 @@ module GRPCWeb::ClientExecutor
       begin
         frames = ::GRPCWeb::MessageFraming.unpack_frames(resp.body)
         headers = extract_headers(frames)
-      rescue StandardError
+      rescue
         headers = {}
         error_unpacking_frames = true
       end
@@ -76,7 +76,7 @@ module GRPCWeb::ClientExecutor
       headers = {}
       lines = header_str.split(/\r?\n/)
       lines.each do |line|
-        key, value = line.split(':', 2)
+        key, value = line.split(":", 2)
         headers[key] = value
       end
       headers

@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
-require 'pty'
-require 'json'
-require 'socket'
-require 'uri'
+require "pty"
+require "json"
+require "socket"
+require "uri"
 
 # This class is used only during local development. It is responsible for
 # starting the Envoy automatically when running tests that depend
 # on it, and will shutdown the Envoy at the completion of the spec run.
 class EnvoyRunner
-  ENVOY_DOCKER_IMAGE = 'envoyproxy/envoy:latest'
-  DOCKER_CONTAINER_NAME = 'rspec-envoy'
-  DOCKER_HOST = 'docker.for.mac.localhost'
+  ENVOY_DOCKER_IMAGE = "envoyproxy/envoy:latest"
+  DOCKER_CONTAINER_NAME = "rspec-envoy"
+  DOCKER_HOST = "docker.for.mac.localhost"
   ENVOY_PORT = 8080
 
   class << self
@@ -19,11 +19,11 @@ class EnvoyRunner
 
     def start_envoy
       if envoy_is_running?
-        log 'Envoy is already running.'
+        log "Envoy is already running."
         return
       end
 
-      log 'Envoy is not running. Starting Envoy...'
+      log "Envoy is not running. Starting Envoy..."
       cmd = envoy_cmd
       log "Running Envoy with: #{cmd}"
 
@@ -43,26 +43,26 @@ class EnvoyRunner
 
         sleep 0.1
       end
-      raise 'Envoy proxy failed to start'
+      raise "Envoy proxy failed to start"
     end
 
     def docker_container_sha_for_envoy
-      result = `docker ps -q -f name=#{DOCKER_CONTAINER_NAME}`&.strip
-      result unless result == ''
+      result = %x(docker ps -q -f name=#{DOCKER_CONTAINER_NAME})&.strip
+      result unless result == ""
     end
 
     def stop_envoy
       return unless docker_container_sha_for_envoy
 
-      log 'Stopping Envoy...'
-      `docker stop #{docker_container_sha_for_envoy}`
-      log 'Waiting for Envoy to exit...'
+      log "Stopping Envoy..."
+      %x(docker stop #{docker_container_sha_for_envoy})
+      log "Waiting for Envoy to exit..."
       30.times do # Wait for container to stop running with 3 sec timeout
         break if ::EnvoyRunner.docker_container_sha_for_envoy.nil?
 
         sleep 0.1
       end
-      log 'Envoy shutdown complete.'
+      log "Envoy shutdown complete."
     end
 
     private
@@ -70,8 +70,8 @@ class EnvoyRunner
     attr_accessor :exit_handler_registered
 
     def log(msg)
-      formatted_msg = "[ENVOY] #{msg}"
-      # puts formatted_msg
+      "[ENVOY] #{msg}"
+      # puts "[ENVOY] #{msg}"
     end
 
     def envoy_is_running?
@@ -81,7 +81,7 @@ class EnvoyRunner
     def envoy_port_in_use?
       begin
         sock = Socket.new(Socket::Constants::AF_INET, Socket::Constants::SOCK_STREAM, 0)
-        sock.bind(Socket.pack_sockaddr_in(ENVOY_PORT, '0.0.0.0'))
+        sock.bind(Socket.pack_sockaddr_in(ENVOY_PORT, "0.0.0.0"))
         sock.close
       rescue Errno::EADDRINUSE
         return true
@@ -101,12 +101,12 @@ class EnvoyRunner
 
     def envoy_cmd
       [
-        'docker run --rm',
+        "docker run --rm",
         "-p #{ENVOY_PORT}:#{ENVOY_PORT}",
         "-v \"#{File.expand_path('envoy.yml', __dir__)}:/etc/envoy/envoy.yaml\"",
         "--name #{DOCKER_CONTAINER_NAME}",
         ENVOY_DOCKER_IMAGE,
-      ].join(' ')
+      ].join(" ")
     end
 
     def run_cmd_in_background(cmd)
@@ -115,7 +115,7 @@ class EnvoyRunner
           ::EnvoyRunner.envoy_pid = pty_pid
         end
       rescue PTY::ChildExited
-        log 'The Envoy child PTY process exited!'
+        log "The Envoy child PTY process exited!"
       end
     end
 

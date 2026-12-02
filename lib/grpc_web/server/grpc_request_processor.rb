@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require 'grpc_web/content_types'
-require 'grpc_web/grpc_web_response'
-require 'grpc_web/server/request_framing'
-require 'grpc_web/server/error_callback'
-require 'grpc_web/server/message_serialization'
-require 'grpc_web/server/text_coder'
+require "grpc_web/content_types"
+require "grpc_web/grpc_web_response"
+require "grpc_web/server/request_framing"
+require "grpc_web/server/error_callback"
+require "grpc_web/server/message_serialization"
+require "grpc_web/server/text_coder"
 
 # Placeholder
 module GRPCWeb::GRPCRequestProcessor
@@ -33,7 +33,7 @@ module GRPCWeb::GRPCRequestProcessor
 
       begin
         response = request.service.send(service_method, request.body)
-      rescue StandardError => e
+      rescue => e
         ::GRPCWeb.on_error.call(e, request.service, request.service_method)
         response = e # Return exception as body if one is raised
       end

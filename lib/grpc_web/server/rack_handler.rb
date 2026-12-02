@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
-require 'google/protobuf'
-require 'rack'
-require 'rack/request'
-require 'grpc_web/content_types'
-require 'grpc_web/grpc_web_request'
-require 'grpc_web/server/error_callback'
-require 'grpc_web/server/grpc_request_processor'
+require "google/protobuf"
+require "rack"
+require "rack/request"
+require "grpc_web/content_types"
+require "grpc_web/grpc_web_request"
+require "grpc_web/server/error_callback"
+require "grpc_web/server/grpc_request_processor"
 
 # Placeholder
 module GRPCWeb::RackHandler
   NOT_FOUND = 404
   UNSUPPORTED_MEDIA_TYPE = 415
   INTERNAL_SERVER_ERROR = 500
-  ACCEPT_HEADER = 'HTTP_ACCEPT'
+  ACCEPT_HEADER = "HTTP_ACCEPT"
 
   class << self
     include ::GRPCWeb::ContentTypes
@@ -29,10 +29,10 @@ module GRPCWeb::RackHandler
       request = GRPCWeb::GRPCWebRequest.new(service, service_method, content_type, accept, body)
       response = GRPCWeb::GRPCRequestProcessor.process(request)
 
-      [200, { 'content-type' => response.content_type }, [response.body]]
+      [200, { "content-type" => response.content_type }, [response.body]]
     rescue Google::Protobuf::ParseError => e
       invalid_response(e.message)
-    rescue StandardError => e
+    rescue => e
       ::GRPCWeb.on_error.call(e, service, service_method)
       error_response
     end
@@ -51,7 +51,7 @@ module GRPCWeb::RackHandler
     def not_found_response(path)
       [
         NOT_FOUND,
-        { 'content-type' => 'text/plain', 'x-cascade' => 'pass' },
+        { "content-type" => "text/plain", "x-cascade" => "pass" },
         ["Not Found: #{path}"],
       ]
     end
@@ -59,20 +59,20 @@ module GRPCWeb::RackHandler
     def unsupported_media_type_response
       [
         UNSUPPORTED_MEDIA_TYPE,
-        { 'content-type' => 'text/plain' },
-        ['Unsupported Media Type: Invalid Content-Type or Accept header'],
+        { "content-type" => "text/plain" },
+        ["Unsupported Media Type: Invalid Content-Type or Accept header"],
       ]
     end
 
     def invalid_response(message)
-      [422, { 'content-type' => 'text/plain' }, ["Invalid request format: #{message}"]]
+      [422, { "content-type" => "text/plain" }, ["Invalid request format: #{message}"]]
     end
 
     def error_response
       [
         INTERNAL_SERVER_ERROR,
-        { 'content-type' => 'text/plain' },
-        ['Request failed with an unexpected error.'],
+        { "content-type" => "text/plain" },
+        ["Request failed with an unexpected error."],
       ]
     end
   end

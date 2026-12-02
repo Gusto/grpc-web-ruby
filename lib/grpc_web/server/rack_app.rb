@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require 'rack/builder'
-require 'grpc_web/server/rack_handler'
-require 'grpc_web/server/service_class_validator'
+require "rack/builder"
+require "grpc_web/server/rack_handler"
+require "grpc_web/server/service_class_validator"
 
 # Can be given a service class, an instance of a service class, or a
 # service interface class with a block to lazily initialize the service.

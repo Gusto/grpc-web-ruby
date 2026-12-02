@@ -1,24 +1,24 @@
 # frozen_string_literal: true
 
-require 'capybara'
-require 'capybara/rspec'
-require 'selenium-webdriver'
+require "capybara"
+require "capybara/rspec"
+require "selenium-webdriver"
 
 Capybara.register_driver :selenium_chrome_standalone do |app|
   options = Selenium::WebDriver::Chrome::Options.new
-  options.add_argument('--headless')
-  options.add_argument('--no-sandbox')
-  options.add_argument('--window-size=2000,1280')
+  options.add_argument("--headless")
+  options.add_argument("--no-sandbox")
+  options.add_argument("--window-size=2000,1280")
   # Enable browser logging
-  options.add_option('goog:loggingPrefs', { browser: 'ALL', performance: 'ALL' })
+  options.add_option("goog:loggingPrefs", { browser: "ALL", performance: "ALL" })
 
-  host = ENV.fetch('SELENIUM_HOST', 'localhost')
-  port = ENV.fetch('SELENIUM_PORT', 4444)
+  host = ENV.fetch("SELENIUM_HOST", "localhost")
+  port = ENV.fetch("SELENIUM_PORT", 4444)
   url = "http://#{host}:#{port}/wd/hub"
 
   # Wait for Selenium to be ready
-  require 'net/http'
-  require 'uri'
+  require "net/http"
+  require "uri"
   max_attempts = 30
   attempt = 0
   loop do
@@ -29,7 +29,7 @@ Capybara.register_driver :selenium_chrome_standalone do |app|
       http.open_timeout = 5
       http.read_timeout = 5
       response = http.get(uri.path)
-      break if response.code == '200'
+      break if response.code == "200"
     rescue Errno::ECONNREFUSED, Errno::ECONNRESET, Net::OpenTimeout, Net::ReadTimeout
       # Selenium not ready yet
     end
@@ -50,7 +50,7 @@ Capybara.configure do |config|
   config.server = :webrick
   config.always_include_port = true
 
-  config.server_host = '0.0.0.0'
+  config.server_host = "0.0.0.0"
   config.default_driver = :selenium_chrome_standalone
   config.javascript_driver = :selenium_chrome_standalone
 
@@ -66,10 +66,8 @@ RSpec.configure do |config|
 
   # Explicitly quit the WebDriver session after each test to free Selenium resources
   config.after(type: :feature) do
-    begin
-      Capybara.current_session.driver.quit if Capybara.current_session.driver.respond_to?(:quit)
-    rescue StandardError
-      # Ignore cleanup errors
-    end
+    Capybara.current_session.driver.quit if Capybara.current_session.driver.respond_to?(:quit)
+  rescue
+    # Ignore cleanup errors
   end
 end

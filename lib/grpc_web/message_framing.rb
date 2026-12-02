@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require 'grpc_web/message_frame'
+require "grpc_web/message_frame"
 
 # Placeholder
 module GRPCWeb::MessageFraming
   class << self
     def pack_frames(frames)
       frames.map do |frame|
-        length_bytes = [frame.body.bytesize].pack('N')
+        length_bytes = [frame.body.bytesize].pack("N")
         "#{frame.frame_type.chr}#{length_bytes}#{frame.body}"
       end.join
     end
@@ -17,7 +17,7 @@ module GRPCWeb::MessageFraming
       remaining_content = content
 
       until remaining_content.empty?
-        msg_length = remaining_content[1..4].unpack1('N')
+        msg_length = remaining_content[1..4].unpack1("N")
         frame_end = 5 + msg_length
         frames << ::GRPCWeb::MessageFrame.new(
           remaining_content[0].bytes[0],

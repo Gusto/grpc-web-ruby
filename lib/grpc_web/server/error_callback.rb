@@ -9,7 +9,7 @@ module GRPCWeb
       if block_given?
 
         unless block.parameters.length == 3
-          raise ArgumentError, 'callback must accept (exception, service, service_method)'
+          raise ArgumentError, "callback must accept (exception, service, service_method)"
         end
 
         self.on_error_callback = block

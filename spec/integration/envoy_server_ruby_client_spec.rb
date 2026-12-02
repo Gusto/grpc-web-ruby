@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require 'spec_helper'
+require "spec_helper"
 
-require 'grpc_web/client/client'
+require "grpc_web/client/client"
 
-RSpec.describe 'connecting to an envoy server from a ruby client', type: :feature do
-  subject { client.say_hello(name: name) }
+RSpec.describe "connecting to an envoy server from a ruby client", type: :feature do
+  subject { client.say_hello(name:) }
 
   around do |example|
     server = TestGRPCServer.new(service)
@@ -16,69 +16,69 @@ RSpec.describe 'connecting to an envoy server from a ruby client', type: :featur
   end
 
   let(:service) { TestHelloService }
-  let(:client_url) { 'http://envoy:8080' }
+  let(:client_url) { "http://envoy:8080" }
   let(:client) { GRPCWeb::Client.new(client_url, HelloService::Service) }
   let(:name) { "Jamesasdfas\u1f61ddfasdfas" }
 
-  it 'returns the expected response from the service' do
-    result = client.say_hello(name: name)
+  it "returns the expected response from the service" do
+    result = client.say_hello(name:)
     expect(result).to eq(HelloResponse.new(message: "Hello #{name}"))
   end
 
-  context 'for a method that raises a standard gRPC error' do
+  context "for a method that raises a standard gRPC error" do
     let(:service) do
       Class.new(TestHelloService) do
         def say_hello(_request, _metadata = nil)
           raise ::GRPC::InvalidArgument.new(
-            'Test message',
-            'metadata' => 'more info',
-            'envoy' => 'more info',
+            "Test message",
+            "metadata" => "more info",
+            "envoy" => "more info",
           )
         end
       end
     end
 
-    it 'raises an error' do
-      expect { subject }.to raise_error(GRPC::InvalidArgument, '3:Test message') do |e|
-        expect(e.metadata).to eq('metadata' => 'more info', 'envoy' => 'more info')
+    it "raises an error" do
+      expect { subject }.to raise_error(GRPC::InvalidArgument, "3:Test message") do |e|
+        expect(e.metadata).to eq("metadata" => "more info", "envoy" => "more info")
       end
     end
   end
 
-  context 'for a method that raises a custom error' do
+  context "for a method that raises a custom error" do
     let(:service) do
       Class.new(TestHelloService) do
         def say_hello(_request, _metadata = nil)
-          raise 'Some random error'
+          raise "Some random error"
         end
       end
     end
 
-    it 'raises an error' do
-      expect { subject }.to raise_error(GRPC::Unknown, '2:RuntimeError: Some random error')
+    it "raises an error" do
+      expect { subject }.to raise_error(GRPC::Unknown, "2:RuntimeError: Some random error")
     end
   end
 
-  context 'for a method with empty request and response protos' do
+  context "for a method with empty request and response protos" do
     subject(:response) { client.say_nothing }
 
-    it 'returns the expected response from the service' do
+    it "returns the expected response from the service" do
       expect(response).to eq(EmptyResponse.new)
     end
   end
 
-  context 'for a network error' do
-    let(:client_url) { 'http://envoy:8081' }
+  context "for a network error" do
+    let(:client_url) { "http://envoy:8081" }
 
-    it 'raises an error' do
+    it "raises an error" do
       expect { subject }.to(
-        raise_error(GRPC::Unavailable, a_string_starting_with('14:Failed to open TCP connection')),
+        raise_error(GRPC::Unavailable, a_string_starting_with("14:Failed to open TCP connection")),
       )
     end
   end
 
-  context 'for a service that is not implemented on the server' do
-    subject(:response) { client.say_goodbye(name: name) }
+  context "for a service that is not implemented on the server" do
+    subject(:response) { client.say_goodbye(name:) }
 
     let(:client) do
       GRPCWeb::Client.new(
@@ -87,13 +87,13 @@ RSpec.describe 'connecting to an envoy server from a ruby client', type: :featur
       )
     end
 
-    it 'raises an error' do
-      expect { subject }.to raise_error(GRPC::Unimplemented, a_string_starting_with('12:'))
+    it "raises an error" do
+      expect { subject }.to raise_error(GRPC::Unimplemented, a_string_starting_with("12:"))
     end
   end
 
-  context 'with a custom header' do
-    subject { client.say_hello({ name: name }, metadata: { 'custom-header' => 'Meow meow' }) }
+  context "with a custom header" do
+    subject { client.say_hello({ name: }, metadata: { "custom-header" => "Meow meow" }) }
 
     let(:service) do
       Class.new(TestHelloService) do
@@ -108,13 +108,13 @@ RSpec.describe 'connecting to an envoy server from a ruby client', type: :featur
       end
     end
 
-    it 'forwards all headers to the server' do
+    it "forwards all headers to the server" do
       subject
       expect(service.last_call.metadata).to include(
-        'accept' => GRPCWeb::ContentTypes::PROTO_CONTENT_TYPE,
-        'custom-header' => 'Meow meow',
-        'user-agent' => 'Ruby',
-        'x-forwarded-proto' => 'http',
+        "accept" => GRPCWeb::ContentTypes::PROTO_CONTENT_TYPE,
+        "custom-header" => "Meow meow",
+        "user-agent" => "Ruby",
+        "x-forwarded-proto" => "http",
       )
     end
   end

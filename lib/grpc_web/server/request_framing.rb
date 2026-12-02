@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require 'grpc_web/grpc_web_response'
-require 'grpc_web/grpc_web_request'
-require 'grpc_web/message_framing'
+require "grpc_web/grpc_web_response"
+require "grpc_web/grpc_web_request"
+require "grpc_web/message_framing"
 
 # Framing concerns for handling a request on the server
 module GRPCWeb::RequestFraming
