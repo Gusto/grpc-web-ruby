@@ -5,7 +5,7 @@ PATH
       base64
       google-protobuf
       grpc
-      rack (>= 2, < 4)
+      rack (>= 2)
 
 GEM
   remote: https://rubygems.org/

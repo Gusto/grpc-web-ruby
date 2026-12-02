@@ -5,6 +5,10 @@
 
 * On Rack 2, Rails apps once again fall through to later routes when a non-POST request reaches a gRPC-Web path. The 404's cascade header is `X-Cascade` on Rack 2 and `x-cascade` on Rack 3, matching the name Rails looks for ([#132](https://github.com/Gusto/grpc-web-ruby/issues/132))
 
+### Dependencies
+
+* `rack` no longer has an upper bound. It was `< 4` ([#132](https://github.com/Gusto/grpc-web-ruby/issues/132))
+
 ### Other
 
 * The gem's author and contact are now Gusto Open Source ([#101](https://github.com/Gusto/grpc-web-ruby/issues/101)) ([53c8d2e](https://github.com/Gusto/grpc-web-ruby/commit/53c8d2e645090d249217d0daa0645211924df799))
