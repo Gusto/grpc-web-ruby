@@ -9,10 +9,6 @@
 
 * `rack` no longer has an upper bound. It was `< 4` ([#132](https://github.com/Gusto/grpc-web-ruby/issues/132))
 
-### Other
-
-* The gem's author and contact are now Gusto Open Source ([#101](https://github.com/Gusto/grpc-web-ruby/issues/101)) ([53c8d2e](https://github.com/Gusto/grpc-web-ruby/commit/53c8d2e645090d249217d0daa0645211924df799))
-
 # [1.3.0](https://github.com/Gusto/grpc-web-ruby/compare/v1.2.1...v1.3.0) (2026-03-04)
 
 
