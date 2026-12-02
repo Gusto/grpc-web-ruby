@@ -37,7 +37,7 @@ module GRPCWeb::GRPCRequestProcessor
 
     private
 
-    # Checked before decoding, so a streamed input isn't parsed and a server-streaming handler never runs.
+    # Checked before decoding, so streamed input isn't parsed and streaming handlers never run.
     def unsupported_rpc_error(request)
       rpc_desc = request.service.class.rpc_descs[request.service_method.to_sym]
       return if rpc_desc.request_response?
