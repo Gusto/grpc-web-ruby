@@ -56,8 +56,6 @@ The four integration specs:
 - **Node client:** the spec shells out to `node dist/client.js`, which uses `@improbable-eng/grpc-web`.
 - **Envoy:** `TestGRPCServer` runs a native gRPC server on port 9090 behind `envoy:8080`.
 
-`spec/support/envoy_runner.rb` is legacy and nothing calls it.
-
 ## Version coupling and gotchas
 
 - **`protoc-gen-js` and `google-protobuf`:** `Dockerfile.protoc` installs the `protoc-gen-js` version that both client `yarn.lock` files resolve for `google-protobuf`, and the build fails if they differ. Dependabot's `google-protobuf` group (`group-by: dependency-name`) bumps both lockfiles in one PR. The `protoc-gen-grpc-web` plugin version is pinned separately in `Dockerfile.protoc`, and nothing keeps it in step with the `grpc-web` npm runtime.
