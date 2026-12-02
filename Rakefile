@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "bundler/gem_tasks"
+require "pathname"
 require "rake/clean"
 require "rspec/core/rake_task"
 
@@ -79,8 +80,15 @@ task compile_clients: [:compile_js_client, :compile_node_client]
 
 task compile: [:compile_protos, :compile_clients]
 
+# bundle exec sets BUNDLE_GEMFILE to an absolute host path, which the container can't resolve.
+def container_gemfile
+  gemfile = File.expand_path(ENV.fetch("BUNDLE_GEMFILE", "Gemfile"))
+  Pathname.new(gemfile).relative_path_from(__dir__).to_s
+end
+
 task :run_specs_in_docker do
-  sh "docker compose run --rm --use-aliases --remove-orphans ruby rspec"
+  sh "docker compose run --rm --use-aliases --remove-orphans " \
+     "-e BUNDLE_GEMFILE=#{container_gemfile} ruby bundle exec rspec"
 end
 
 task default: %i(

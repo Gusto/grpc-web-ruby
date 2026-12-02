@@ -25,6 +25,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "grpc"
   spec.add_dependency "rack", ">= 2"
 
+  spec.add_development_dependency "appraisal"
   spec.add_development_dependency "capybara"
   spec.add_development_dependency "pry-byebug"
   spec.add_development_dependency "rack-cors"
