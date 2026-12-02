@@ -19,14 +19,14 @@ WORKDIR /app
 RUN yarn set version berry \
   && yarn config set --home enableTelemetry 0
 
-# Add the Gemfiles and cache results of bundle install. Each appraisal's gems are installed side by
+# Add the Gemfiles and cache results of bundle install. Each Gemfile's gems are installed side by
 # side, so commands in the container need bundle exec to load the right ones.
 COPY .ruby-version grpc-web.gemspec Gemfile Gemfile.lock /app/
 COPY gemfiles/ /app/gemfiles/
 COPY lib/grpc_web/version.rb /app/lib/grpc_web/
 
 RUN gem install bundler \
- && for gemfile in Gemfile gemfiles/*.gemfile; do \
+ && for gemfile in Gemfile gemfiles/*/Gemfile; do \
       BUNDLE_GEMFILE="$gemfile" bundle install -j4 --retry 3 || exit 1; \
     done \
  # Remove unneeded files (cached *.gem, *.o, *.c)

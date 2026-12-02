@@ -12,10 +12,6 @@ GEM
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    appraisal (2.5.0)
-      bundler
-      rake
-      thor (>= 0.14.0)
     ast (2.4.3)
     base64 (0.3.0)
     bigdecimal (4.1.3)
@@ -196,7 +192,6 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  appraisal
   capybara
   grpc-web!
   pry-byebug

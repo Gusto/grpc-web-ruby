@@ -1,13 +1,20 @@
 version: 2
 updates:
   - package-ecosystem: "bundler"
-    directory: "/"
+    # The group bumps both lockfiles in one PR, so CI's Rack 2 and Rack 3 runs keep the same gems.
+    directories:
+      - "/"
+      - "/gemfiles/rack_2"
     schedule:
       interval: "monthly"
     groups:
       bundler:
         patterns:
           - "*"
+    # Moving to a new Rack major is a deliberate change, and gemfiles/rack_2 has to stay on Rack 2.
+    ignore:
+      - dependency-name: "rack"
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 7
   - package-ecosystem: "github-actions"

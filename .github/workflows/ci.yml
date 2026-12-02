@@ -18,10 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Gemfile resolves Rack 3. The Appraisals file defines the others.
         gemfile:
           - Gemfile
-          - gemfiles/rack_2.gemfile
+          - gemfiles/rack_2/Gemfile
 
     env:
       BUNDLE_GEMFILE: ${{ matrix.gemfile }}
