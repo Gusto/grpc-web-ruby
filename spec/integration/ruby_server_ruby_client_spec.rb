@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
 require "grpc_web/client/client"
 require "hello_services_pb"
 require "goodbye_services_pb"
@@ -35,7 +34,7 @@ RSpec.describe "connecting to a ruby server from a ruby client", type: :feature 
     expect(response).to eq(HelloResponse.new(message: "Hello #{name}"))
   end
 
-  context "for a method that raises a standard gRPC error" do
+  context "when the method raises a standard gRPC error" do
     let(:service) do
       Class.new(TestHelloService) do
         def say_hello(_request, _metadata = nil)
@@ -55,7 +54,7 @@ RSpec.describe "connecting to a ruby server from a ruby client", type: :feature 
     end
   end
 
-  context "for a method that raises a custom error" do
+  context "when the method raises a custom error" do
     let(:service) do
       Class.new(TestHelloService) do
         def say_hello(_request, _metadata = nil)
@@ -69,7 +68,7 @@ RSpec.describe "connecting to a ruby server from a ruby client", type: :feature 
     end
   end
 
-  context "for a method with empty request and response protos" do
+  context "when calling a method with empty request and response protos" do
     subject(:response) { client.say_nothing }
 
     it "returns the expected response from the service" do
@@ -77,7 +76,7 @@ RSpec.describe "connecting to a ruby server from a ruby client", type: :feature 
     end
   end
 
-  context "for a network error" do
+  context "when the server is unreachable" do
     let(:client_url) do
       "http://#{basic_username}:#{basic_password}@#{server_host}:#{server.port + 1}"
     end
@@ -89,9 +88,9 @@ RSpec.describe "connecting to a ruby server from a ruby client", type: :feature 
     end
   end
 
-  context "for an authentication error" do
+  context "with the wrong password" do
     let(:client_url) do
-      "http://#{basic_username}:#{basic_password + '1'}@#{server_host}:#{server.port}"
+      "http://#{basic_username}:#{basic_password}1@#{server_host}:#{server.port}"
     end
 
     it "raises an error" do
@@ -101,7 +100,7 @@ RSpec.describe "connecting to a ruby server from a ruby client", type: :feature 
     end
   end
 
-  context "for a service that is not implemented on the server" do
+  context "when the service is not implemented on the server" do
     subject(:response) { client.say_goodbye(name:) }
 
     let(:client) do

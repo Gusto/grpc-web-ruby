@@ -6,7 +6,7 @@ module GRPCWeb::ServiceClassValidator
     unless clazz.include?(::GRPC::GenericService)
       raise(ArgumentError, "#{clazz} must 'include GenericService'")
     end
-    if clazz.rpc_descs.size.zero?
+    if clazz.rpc_descs.empty?
       raise(ArgumentError, "#{clazz} should specify some rpc descriptions")
     end
 

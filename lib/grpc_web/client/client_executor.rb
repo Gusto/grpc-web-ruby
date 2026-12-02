@@ -87,7 +87,6 @@ module GRPCWeb::ClientExecutor
       status_str = headers[GRPC_STATUS_HEADER]
       status_code = status_str.to_i if status_str && status_str == status_str.to_i.to_s
 
-      # see https://github.com/grpc/grpc/blob/master/doc/http-grpc-status-mapping.md
       if status_code && status_code != 0
         raise ::GRPC::BadStatus.new_status_exception(
           status_code,
@@ -96,24 +95,32 @@ module GRPCWeb::ClientExecutor
         )
       end
 
+      http_error = http_status_error_class(resp)
+      raise http_error.new(resp.message, metadata) if http_error
+      raise ::GRPC::Internal.new(resp.message, metadata) if error_unpacking_frames
+      raise ::GRPC::Unknown.new(resp.message, metadata) if status_code.nil?
+    end
+
+    # see https://github.com/grpc/grpc/blob/master/doc/http-grpc-status-mapping.md
+    def http_status_error_class(resp)
       case resp
+      when Net::HTTPSuccess # 2xx
+        nil
       when Net::HTTPBadRequest # 400
-        raise ::GRPC::Internal.new(resp.message, metadata)
+        ::GRPC::Internal
       when Net::HTTPUnauthorized # 401
-        raise ::GRPC::Unauthenticated.new(resp.message, metadata)
+        ::GRPC::Unauthenticated
       when Net::HTTPForbidden # 403
-        raise ::GRPC::PermissionDenied.new(resp.message, metadata)
+        ::GRPC::PermissionDenied
       when Net::HTTPNotFound # 404
-        raise ::GRPC::Unimplemented.new(resp.message, metadata)
+        ::GRPC::Unimplemented
       when Net::HTTPTooManyRequests, # 429
           Net::HTTPBadGateway, # 502
           Net::HTTPServiceUnavailable, # 503
           Net::HTTPGatewayTimeOut # 504
-        raise ::GRPC::Unavailable.new(resp.message, metadata)
+        ::GRPC::Unavailable
       else
-        raise ::GRPC::Unknown.new(resp.message, metadata) unless resp.is_a?(Net::HTTPSuccess) # 200
-        raise ::GRPC::Internal.new(resp.message, metadata) if error_unpacking_frames
-        raise ::GRPC::Unknown.new(resp.message, metadata) if status_code.nil?
+        ::GRPC::Unknown
       end
     end
   end

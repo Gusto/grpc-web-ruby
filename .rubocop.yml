@@ -1,5 +1,3 @@
-inherit_from: .rubocop_todo.yml
-
 inherit_mode:
   merge:
     - Exclude
@@ -74,6 +72,11 @@ RSpec/NestedGroups:
 
 RSpec/NotToNot:
   Enabled: true
+
+# Spec paths mirror lib/, which groups classes into client/ and server/ directories that aren't
+# namespaces, so they don't match the described constant.
+RSpec/SpecFilePathFormat:
+  Enabled: false
 
 # This repo does not use Sorbet.
 Sorbet:

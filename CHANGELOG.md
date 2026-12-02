@@ -1,3 +1,9 @@
+## Unreleased
+
+### Bug Fixes
+
+* The handler for an RPC named `Send` now gets the request. The handler, `send`, shadows `Object#send`, which the server used to call handlers, so it got the method name as its request instead, and the call usually failed with an `UNKNOWN` status ([#139](https://github.com/Gusto/grpc-web-ruby/issues/139))
+
 ## [1.3.1](https://github.com/Gusto/grpc-web-ruby/compare/v1.3.0...v1.3.1) (2026-12-01)
 
 

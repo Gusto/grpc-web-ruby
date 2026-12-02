@@ -143,7 +143,7 @@ RSpec.describe ::GRPCWeb::ClientExecutor do
         { server_http_response_code: 200, expected_grpc_error: GRPC::Unknown },
         { server_http_response_code: 200, expected_grpc_error: GRPC::Internal, body: "something" },
       ].each do |options|
-        context "HTTP error #{options[:server_http_response_code]}" do
+        context "with HTTP status #{options[:server_http_response_code]}" do
           let(:server_response) do
             { status: options[:server_http_response_code], body: options[:body] }
           end

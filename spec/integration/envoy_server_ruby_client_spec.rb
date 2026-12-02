@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 require "grpc_web/client/client"
 
 RSpec.describe "connecting to an envoy server from a ruby client", type: :feature do
@@ -25,7 +23,7 @@ RSpec.describe "connecting to an envoy server from a ruby client", type: :featur
     expect(result).to eq(HelloResponse.new(message: "Hello #{name}"))
   end
 
-  context "for a method that raises a standard gRPC error" do
+  context "when the method raises a standard gRPC error" do
     let(:service) do
       Class.new(TestHelloService) do
         def say_hello(_request, _metadata = nil)
@@ -45,7 +43,7 @@ RSpec.describe "connecting to an envoy server from a ruby client", type: :featur
     end
   end
 
-  context "for a method that raises a custom error" do
+  context "when the method raises a custom error" do
     let(:service) do
       Class.new(TestHelloService) do
         def say_hello(_request, _metadata = nil)
@@ -59,7 +57,7 @@ RSpec.describe "connecting to an envoy server from a ruby client", type: :featur
     end
   end
 
-  context "for a method with empty request and response protos" do
+  context "when calling a method with empty request and response protos" do
     subject(:response) { client.say_nothing }
 
     it "returns the expected response from the service" do
@@ -67,7 +65,7 @@ RSpec.describe "connecting to an envoy server from a ruby client", type: :featur
     end
   end
 
-  context "for a network error" do
+  context "when the server is unreachable" do
     let(:client_url) { "http://envoy:8081" }
 
     it "raises an error" do
@@ -77,7 +75,7 @@ RSpec.describe "connecting to an envoy server from a ruby client", type: :featur
     end
   end
 
-  context "for a service that is not implemented on the server" do
+  context "when the service is not implemented on the server" do
     subject(:response) { client.say_goodbye(name:) }
 
     let(:client) do
