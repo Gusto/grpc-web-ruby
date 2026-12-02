@@ -27,8 +27,14 @@ jobs:
           ruby-version: 3.4
           bundler-cache: true
 
-      - name: Build Docker image
-        run: docker compose build
+      # Pull the envoy and selenium images during the build. Otherwise the first
+      # docker compose run in the tests pulls them before it can start.
+      - name: Build Docker images and pull service images
+        run: |
+          docker compose pull --quiet envoy selenium &
+          pull_pid=$!
+          docker compose build
+          wait "$pull_pid"
 
       - name: Run tests
         run: bundle exec rake
