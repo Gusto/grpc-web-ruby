@@ -71,4 +71,4 @@ The four integration specs:
   - **Current workarounds:** zizmor runs on the `zizmorcore/zizmor-action@v0.6.1` tag, with an inline ignore. `release.yml` stays on `rubygems/release-gem` v1.4.2. Dependabot ignores `zizmor-action` entirely and `release-gem` from v1.5.0.
   - **No SARIF upload:** zizmor uses annotations mode because the org's IP allow list blocks the upload from GitHub-hosted runners.
 - **Releasing:** bump `lib/grpc_web/version.rb`, merge, and push a `vX.Y.Z` tag. `release.yml` then publishes through RubyGems trusted publishing. CI never exercises `release.yml`. `CHANGELOG.md` stops at 1.2.1, from the old semantic-release setup, and isn't maintained.
-- **Leftovers from semantic-release:** `CONTRIBUTING.md` and `.github/semantic.yml` still describe a `type(scope): subject` format for PR titles, but nothing enforces it: no check runs on PRs, and recent merged titles don't follow it. `CONTRIBUTING.md` also says unit specs run without Docker, which leaves out generating the Ruby protos first (see Commands).
+- **PR titles:** there's no required format. Nothing enforces the `type(scope): subject` format that semantic-release used.
