@@ -1,9 +1,10 @@
-## [Unreleased](https://github.com/Gusto/grpc-web-ruby/compare/v1.3.0...main)
+## [1.3.1](https://github.com/Gusto/grpc-web-ruby/compare/v1.3.0...v1.3.1) (2026-12-01)
 
 
 ### Bug Fixes
 
 * On Rack 2, Rails apps once again fall through to later routes when a non-POST request reaches a gRPC-Web path. The 404's cascade header is `X-Cascade` on Rack 2 and `x-cascade` on Rack 3, matching the name Rails looks for ([#132](https://github.com/Gusto/grpc-web-ruby/issues/132))
+* A call to a streaming RPC (server, client or bidirectional streaming) now gets an `UNIMPLEMENTED` gRPC status, and neither its handler nor `on_error` is called. It used to call `on_error` and fail with HTTP 500, and a server-streaming handler ran before the failure. With a required `call` argument, a server-streaming handler didn't run: the response had an `UNKNOWN` status for an `ArgumentError` instead ([#133](https://github.com/Gusto/grpc-web-ruby/issues/133))
 
 ### Dependencies
 

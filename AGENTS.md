@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents working with code in this reposi
 
 ## What this is
 
-The `grpc-web` gem. It serves gRPC-Web endpoints for Ruby gRPC services as a Rack app, which can be mounted in Rails, and includes a Ruby client. It supports `application/grpc-web`, `+proto`, `+json`, `-text` and `-text+proto`, where the text variants are base64-encoded. The Ruby version is in `.ruby-version` (3.4).
+The `grpc-web` gem. It serves gRPC-Web endpoints for Ruby gRPC services as a Rack app, which can be mounted in Rails, and includes a Ruby client. It supports `application/grpc-web`, `+proto`, `+json`, `-text` and `-text+proto`, where the text variants are base64-encoded. Only unary RPCs are supported; server streaming is planned in #94. The Ruby version is in `.ruby-version` (3.4).
 
 ## Commands
 
@@ -23,7 +23,7 @@ The request path is `GRPCWeb.handle` → `GRPCWeb::RackApp` → `RackHandler` �
 
 - **`RackApp`** (`lib/grpc_web/server/rack_app.rb`) is a `Rack::Builder`. `handle` validates the service class, then maps one route per RPC, `/<service_name>/<RpcMethod>`. Each request gets its service from a class (`.new` per request), a lazy-init block (called per request) or a shared instance.
 - **`RackHandler`** accepts only POST requests. Anything else gets a 404 with a cascade header set to `pass`, so Rails can fall through to other routes. Rails looks the header up by exact name, so `X_CASCADE_HEADER` follows the loaded Rack: `X-Cascade` on Rack 2, `x-cascade` on Rack 3, which requires lowercase names. It checks Content-Type and Accept against `ContentTypes`, returning 415 for unsupported ones, and wraps the request in a `GRPCWebRequest` struct. A protobuf parse error returns 422. Any other exception calls the `on_error` callback and returns 500.
-- **`GRPCRequestProcessor.process`** is a pipeline of struct-to-struct steps:
+- **`GRPCRequestProcessor.process`** first rejects streaming RPCs. If the RPC's `rpc_descs` entry isn't `request_response?`, the response is a trailers-only UNIMPLEMENTED status: nothing is decoded, and neither the handler nor `on_error` is called. Otherwise it's a pipeline of struct-to-struct steps:
   1. `TextCoder` base64-decodes `-text` content types.
   2. `RequestFraming` and `MessageFraming` unframe the body. Each frame is one type byte, a 4-byte big-endian length, then the payload.
   3. `MessageSerialization` decodes proto or JSON, using the service's `rpc_descs`.
@@ -55,6 +55,8 @@ The four integration specs:
 - **Browser JS client:** Selenium loads `spec/js-client/test.html`, which the test Rack app serves. The spec polls `window.grpcResponse` and `window.grpcError`.
 - **Node client:** the spec shells out to `node dist/client.js`, which uses `@improbable-eng/grpc-web`.
 - **Envoy:** `TestGRPCServer` runs a native gRPC server on port 9090 behind `envoy:8080`.
+
+The test services live in `spec/support`. `TestHelloService` implements the generated `HelloService`, whose RPCs are all unary. `TestStreamingService` declares one RPC of each streaming kind using `Google::Protobuf::StringValue`, so specs can cover streaming RPCs without changing the protos.
 
 ## Version coupling and gotchas
 
