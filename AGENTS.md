@@ -22,7 +22,7 @@ The `grpc-web` gem. It serves gRPC-Web endpoints for Ruby gRPC services as a Rac
 The request path is `GRPCWeb.handle` → `GRPCWeb::RackApp` → `RackHandler` → `GRPCRequestProcessor`.
 
 - **`RackApp`** (`lib/grpc_web/server/rack_app.rb`) is a `Rack::Builder`. `handle` validates the service class, then maps one route per RPC, `/<service_name>/<RpcMethod>`. Each request gets its service from a class (`.new` per request), a lazy-init block (called per request) or a shared instance.
-- **`RackHandler`** accepts only POST requests. Anything else gets a 404 with `x-cascade: pass`, so Rails can fall through to other routes. It checks Content-Type and Accept against `ContentTypes`, returning 415 for unsupported ones, and wraps the request in a `GRPCWebRequest` struct. A protobuf parse error returns 422. Any other exception calls the `on_error` callback and returns 500.
+- **`RackHandler`** accepts only POST requests. Anything else gets a 404 with `x-cascade: pass`, so Rails can fall through to other routes. That works only on Rack 3: on Rack 2, Rails looks for `X-Cascade`, which the lowercase header doesn't match. It checks Content-Type and Accept against `ContentTypes`, returning 415 for unsupported ones, and wraps the request in a `GRPCWebRequest` struct. A protobuf parse error returns 422. Any other exception calls the `on_error` callback and returns 500.
 - **`GRPCRequestProcessor.process`** is a pipeline of struct-to-struct steps:
   1. `TextCoder` base64-decodes `-text` content types.
   2. `RequestFraming` and `MessageFraming` unframe the body. Each frame is one type byte, a 4-byte big-endian length, then the payload.
@@ -70,5 +70,6 @@ The four integration specs:
   - **Silent failures:** a disallowed action ends the run in `startup_failure`, which adds no check to the PR, so the PR looks green.
   - **Current workarounds:** zizmor runs on the `zizmorcore/zizmor-action@v0.6.1` tag, with an inline ignore. `release.yml` stays on `rubygems/release-gem` v1.4.2. Dependabot ignores `zizmor-action` entirely and `release-gem` from v1.5.0.
   - **No SARIF upload:** zizmor uses annotations mode because the org's IP allow list blocks the upload from GitHub-hosted runners.
-- **Releasing:** bump `lib/grpc_web/version.rb`, merge, and push a `vX.Y.Z` tag. `release.yml` then publishes through RubyGems trusted publishing. CI never exercises `release.yml`. `CHANGELOG.md` stops at 1.2.1, from the old semantic-release setup, and isn't maintained.
+- **Changelog:** `CHANGELOG.md` lists only user-facing changes: behavior of the shipped code in `lib/`, and gemspec runtime dependencies and metadata. Lint, CI, spec, test-client and dev-tooling changes don't go in. Add entries under Unreleased, with a link to the PR. Leave out the commit link, because the squash merge's SHA isn't known until it merges.
+- **Releasing:** bump `lib/grpc_web/version.rb`, turn the changelog's Unreleased heading into the new version and date, merge, and push a `vX.Y.Z` tag. `release.yml` then publishes through RubyGems trusted publishing. CI never exercises `release.yml`.
 - **PR titles:** there's no required format. Nothing enforces the `type(scope): subject` format that semantic-release used.

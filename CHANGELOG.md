@@ -1,3 +1,27 @@
+## [Unreleased](https://github.com/Gusto/grpc-web-ruby/compare/v1.3.0...main)
+
+
+### Other
+
+* The gem's author and contact are now Gusto Open Source ([#101](https://github.com/Gusto/grpc-web-ruby/issues/101)) ([53c8d2e](https://github.com/Gusto/grpc-web-ruby/commit/53c8d2e645090d249217d0daa0645211924df799))
+
+# [1.3.0](https://github.com/Gusto/grpc-web-ruby/compare/v1.2.1...v1.3.0) (2026-03-04)
+
+
+### Features
+
+* Support Rack 3. The `rack` dependency is now `>= 2, < 4` ([#96](https://github.com/Gusto/grpc-web-ruby/issues/96)) ([b8841be](https://github.com/Gusto/grpc-web-ruby/commit/b8841bee658f356a84c2778e152a64c00fdab9d6))
+* The Ruby client can send request headers. Pass them as a `metadata:` hash after the request params, which then need braces: `client.say_hello({ name: "James" }, metadata: { "x-custom" => "value" })` ([#37](https://github.com/Gusto/grpc-web-ruby/issues/37)) ([2344651](https://github.com/Gusto/grpc-web-ruby/commit/2344651a4dc33ebc87d6bf7751b615cee1374edd))
+
+### Dependencies
+
+* `grpc` is no longer limited to `~> 1.0`, and `google-protobuf` and `base64` are now declared runtime dependencies ([#96](https://github.com/Gusto/grpc-web-ruby/issues/96)) ([b8841be](https://github.com/Gusto/grpc-web-ruby/commit/b8841bee658f356a84c2778e152a64c00fdab9d6))
+
+### BREAKING CHANGES
+
+* Rack 1.x is no longer supported ([#96](https://github.com/Gusto/grpc-web-ruby/issues/96)) ([b8841be](https://github.com/Gusto/grpc-web-ruby/commit/b8841bee658f356a84c2778e152a64c00fdab9d6))
+* Response header names are now lowercase (`content-type`, `x-cascade`), as Rack 3 requires. On Rack 2, Rails' router looks for `X-Cascade` in the app's headers, so it no longer sees `x-cascade: pass`: a non-POST request to a gRPC-Web path gets this gem's 404 instead of falling through to later routes ([#96](https://github.com/Gusto/grpc-web-ruby/issues/96)) ([b8841be](https://github.com/Gusto/grpc-web-ruby/commit/b8841bee658f356a84c2778e152a64c00fdab9d6))
+
 ## [1.2.1](https://github.com/Gusto/grpc-web-ruby/compare/v1.2.0...v1.2.1) (2020-08-26)
 
 

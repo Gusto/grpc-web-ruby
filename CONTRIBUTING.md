@@ -21,4 +21,6 @@ Run `bundle exec rubocop`. CI doesn't run it.
 
 Describe the change and the reason for it in the title and description, and link any issue it closes. There is no required title format.
 
+If the change is user-facing, add a line under Unreleased in `CHANGELOG.md`. That covers changes to how the gem behaves and to its runtime dependencies, but not lint, CI or test changes.
+
 `AGENTS.md` has the full command reference, an architecture overview and the repo's gotchas.
