@@ -29,7 +29,7 @@ The request path is `GRPCWeb.handle` → `GRPCWeb::RackApp` → `RackHandler` �
   3. `MessageSerialization` decodes proto or JSON, using the service's `rpc_descs`.
   4. The RPC method is called (the underscored method name).
   5. The response is serialized, framed and re-encoded on the way back.
-- **Errors from service methods go back with HTTP 200.** They're caught and reported in a trailer frame: `grpc-status`, `grpc-message`, `x-grpc-web` and metadata. A `GRPC::BadStatus` keeps its code, details and metadata; any other exception becomes UNKNOWN with the message `"Class: message"`. The response content type is the request's Accept header, unless that is unspecified.
+- **Errors from service methods go back with HTTP 200.** They're caught and reported in a trailer frame: `grpc-status`, `grpc-message`, `x-grpc-web` and metadata. A `GRPC::BadStatus` keeps its code, details and metadata; any other exception becomes UNKNOWN with the message `"Class: message"`. `GRPCWeb.on_error` is called for each of these, `GRPC::BadStatus` included, so it also sees expected errors. Its block takes three arguments: the exception, the service and the service method. The response content type is the request's Accept header, unless that is unspecified.
 
 ### Client
 
@@ -37,11 +37,11 @@ The request path is `GRPCWeb.handle` → `GRPCWeb::RackApp` → `RackHandler` �
 
 ### Test harness
 
-`docker-compose.yml` defines four services, and the repo is mounted at `/app`:
-- **`ruby`:** runs the specs. Its `entrypoint.rb` waits for envoy.
+`docker-compose.yml` defines four services:
+- **`ruby`:** runs the specs, with the repo mounted at `/app`. Its `entrypoint.rb` waits for envoy.
 - **`envoy`:** the reference gRPC-Web proxy, configured by `spec/support/envoy.yml`. Its upstream is `ruby:9090`.
 - **`selenium`:** standalone Chromium. Browser specs use the remote driver.
-- **`protoc`:** generates code from the protos.
+- **`protoc`:** generates code from the protos, with `spec/` mounted at `/defs`.
 
 Generated code is gitignored and lives in:
 - `spec/pb-ruby`
@@ -68,6 +68,7 @@ The four integration specs:
   - **Literal refs:** the list matches the literal `uses:` ref, so a commit SHA doesn't match a tag entry.
   - **Nested actions count:** the list also applies to actions called inside composite actions.
   - **Silent failures:** a disallowed action ends the run in `startup_failure`, which adds no check to the PR, so the PR looks green.
-  - **Current workarounds:** zizmor runs on the `zizmorcore/zizmor-action@v0.6.1` tag, with an inline ignore. `release.yml` stays on `rubygems/release-gem` v1.4.2, and Dependabot ignores both.
+  - **Current workarounds:** zizmor runs on the `zizmorcore/zizmor-action@v0.6.1` tag, with an inline ignore. `release.yml` stays on `rubygems/release-gem` v1.4.2. Dependabot ignores `zizmor-action` entirely and `release-gem` from v1.5.0.
   - **No SARIF upload:** zizmor uses annotations mode because the org's IP allow list blocks the upload from GitHub-hosted runners.
 - **Releasing:** bump `lib/grpc_web/version.rb`, merge, and push a `vX.Y.Z` tag. `release.yml` then publishes through RubyGems trusted publishing. CI never exercises `release.yml`. `CHANGELOG.md` stops at 1.2.1, from the old semantic-release setup, and isn't maintained.
+- **Leftovers from semantic-release:** `CONTRIBUTING.md` and `.github/semantic.yml` still describe a `type(scope): subject` format for PR titles, but nothing enforces it: no check runs on PRs, and recent merged titles don't follow it. `CONTRIBUTING.md` also says unit specs run without Docker, which leaves out generating the Ruby protos first (see Commands).
