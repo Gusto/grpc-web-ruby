@@ -37,6 +37,12 @@ module GRPCWeb::RackHandler
       error_response
     end
 
+    # Rails' router looks for the header by its exact name, which is "X-Cascade" under Rack 2.
+    # Rack 3 requires lowercase header names, and Rails looks for "x-cascade" there.
+    def x_cascade_header(rack_release)
+      Gem::Version.new(rack_release) < Gem::Version.new("3") ? "X-Cascade" : "x-cascade"
+    end
+
     private
 
     def valid_content_types?(rack_request)
@@ -51,7 +57,7 @@ module GRPCWeb::RackHandler
     def not_found_response(path)
       [
         NOT_FOUND,
-        { "content-type" => "text/plain", "x-cascade" => "pass" },
+        { "content-type" => "text/plain", X_CASCADE_HEADER => "pass" },
         ["Not Found: #{path}"],
       ]
     end
@@ -76,4 +82,6 @@ module GRPCWeb::RackHandler
       ]
     end
   end
+
+  X_CASCADE_HEADER = x_cascade_header(::Rack::RELEASE)
 end

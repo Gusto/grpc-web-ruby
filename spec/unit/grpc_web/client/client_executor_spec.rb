@@ -96,7 +96,7 @@ RSpec.describe ::GRPCWeb::ClientExecutor do
           expect(response).to eq(expected_response)
         end
 
-        it "sends the correct headers body and auth information" do
+        it "sends the correct headers, body and auth information" do
           response
           assert_requested(
             server_stub.with(
@@ -115,7 +115,7 @@ RSpec.describe ::GRPCWeb::ClientExecutor do
             expect(response).to eq(expected_response)
           end
 
-          it "sends the correct headers body and auth information" do
+          it "sends the correct headers, body and auth information" do
             response
             assert_requested(
               server_stub.with(

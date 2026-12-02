@@ -2,7 +2,7 @@
 
 require "grpc"
 
-# Used to build a Rack app hosting the HelloService for integration testing.
+# A native gRPC server on port 9090, behind Envoy, for integration testing.
 class TestGRPCServer < ::GRPC::RpcServer
   attr_accessor :thread
 

@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.authors       = ["Gusto Open Source"]
   spec.email         = ["open-source@gusto.com"]
 
-  spec.summary       = "Host gRPC-Web endpoints for Ruby gRPC services in a Rack or Rails app" \
+  spec.summary       = "Host gRPC-Web endpoints for Ruby gRPC services in a Rack or Rails app " \
                        "(over HTTP/1.1). Client included."
   spec.description   = spec.summary
   spec.homepage      = "https://github.com/gusto/grpc-web-ruby"
@@ -23,7 +23,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "base64"
   spec.add_dependency "google-protobuf"
   spec.add_dependency "grpc"
-  spec.add_dependency "rack", ">= 2", "< 4"
+  spec.add_dependency "rack", ">= 2"
 
   spec.add_development_dependency "capybara"
   spec.add_development_dependency "pry-byebug"

@@ -36,7 +36,7 @@ RSpec.describe "connecting to a ruby server from a nodejs client", type: :featur
   let(:server) { Capybara::Server.new(rack_app).tap(&:boot) }
   let(:server_host) { "127.0.0.1" }
   let(:server_url) { "http://#{server_host}:#{server.port}" }
-  let(:name) { "James\u1f61d" }
+  let(:name) { "James\u{1f61d}" }
 
   it "returns the expected response from the service" do
     expect(result["response"]).to eq("message" => "Hello #{name}")

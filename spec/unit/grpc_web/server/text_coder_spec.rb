@@ -21,7 +21,7 @@ RSpec.describe GRPCWeb::TextCoder do
     let(:accept) { "*/*" }
     let(:chunk_contents) { ["Hello Noa!", "this is another chunk"] }
 
-    context("when the content type is non encoded") do
+    context("when the content type is not encoded") do
       let(:content_type) { ::GRPCWeb::ContentTypes::DEFAULT_CONTENT_TYPE }
       let(:body) { "Hi Noa!" }
 
@@ -30,7 +30,7 @@ RSpec.describe GRPCWeb::TextCoder do
       end
     end
 
-    context("when the content tyep is encoded") do
+    context("when the content type is encoded") do
       let(:content_type) { ::GRPCWeb::ContentTypes::TEXT_CONTENT_TYPE }
       let(:body_content) { "Hi Noa!" }
       let(:body) { Base64.strict_encode64(body_content) }
@@ -72,7 +72,7 @@ RSpec.describe GRPCWeb::TextCoder do
     let(:response_body) { "body" }
     let(:response) { ::GRPCWeb::GRPCWebResponse.new(response_content_type, response_body) }
 
-    context("when the content type is non encoded") do
+    context("when the content type is not encoded") do
       let(:response_content_type) { ::GRPCWeb::ContentTypes::DEFAULT_CONTENT_TYPE }
 
       it "is a no-op" do

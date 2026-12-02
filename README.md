@@ -42,7 +42,7 @@ gem 'grpc-web'
 ```
 
 ### Implement a gRPC Service in Ruby
-Build a service using the standard [Ruby gRPC library](https://github.com/grpc/grpc/tree/master/src/ruby) or use any existing ruby gRPC service. For a more complete introduction to gRPC in Ruby checkout the [gRPC Ruby Quickstart](https://grpc.io/docs/quickstart/ruby/).
+Build a service using the standard [Ruby gRPC library](https://github.com/grpc/grpc/tree/master/src/ruby) or use any existing ruby gRPC service. For a more complete introduction to gRPC in Ruby check out the [gRPC Ruby Quickstart](https://grpc.io/docs/quickstart/ruby/).
 
 #### Define the service API using Protobuf
 ```protobuf
@@ -141,7 +141,7 @@ require 'example_hello_service'
 require 'rack/handler'
 
 GRPCWeb.rack_app.use Rack::Auth::Basic do |username, password|
-  [user, password] == ["foobar", "verysecret"]
+  [username, password] == ["foobar", "verysecret"]
 end
 
 GRPCWeb.handle(ExampleHelloService)
@@ -149,7 +149,7 @@ GRPCWeb.handle(ExampleHelloService)
 Rack::Handler::WEBrick.run GRPCWeb.rack_app
 ```
 
-Now you can point your client to a Basic Auth comformant URL for this rack service. Example: `http://foobar:verysecret@localhost:3000/grpc`. Or via authentication headers, which ever is best suited by the client.
+Now you can point your client to a Basic Auth conformant URL for this rack service. Example: `http://foobar:verysecret@localhost:3000/grpc`. Or via authentication headers, whichever is best suited to the client.
 
 ## Configuring Services
 
@@ -207,7 +207,7 @@ The gRPC-Web Ruby client is tested to be compatible with both the gRPC-Web Ruby 
 
 #### Creating a client
 ```ruby
-require 'grpc_web/client'
+require 'grpc_web/client/client'
 require 'hello_services_pb'
 
 $client = GRPCWeb::Client.new("http://localhost:3000/grpc", HelloService::Service)
@@ -225,7 +225,7 @@ $client.say_hello({name: 'James'}, {metadata: {'custom-header' => 'Hello'}})
 ```
 
 #### Using Basic Auth
-gRPC-Web Ruby client supports Basic Auth out of the box. You can pass in a Basic Auth comformant URL and gRPC-Web Ruby client will take care of the rest when interacting with the server.
+gRPC-Web Ruby client supports Basic Auth out of the box. You can pass in a Basic Auth conformant URL and gRPC-Web Ruby client will take care of the rest when interacting with the server.
 
 ```ruby
 $client = GRPCWeb::Client.new("http://foobar:verysecret@localhost:3000/grpc", HelloService::Service)
@@ -235,7 +235,7 @@ $client = GRPCWeb::Client.new("http://foobar:verysecret@localhost:3000/grpc", He
 
 The gRPC-Web Ruby client and server libraries support the propagation of exceptions using the standard `grpc-status` and `grpc-message` trailers.
 
-gRPC-Web uses the [standard error classes from the core grpc library](https://github.com/grpc/grpc/blob/master/src/ruby/lib/grpc/errors.rb). Any instance or subclass of `GRPC::BadStatus` thrown in a service implementation will propoagate across the wire and be raised as an exception of the same class on the client side. Any other `Error` will be treated as a `GRPC::Unknown`.
+gRPC-Web uses the [standard error classes from the core grpc library](https://github.com/grpc/grpc/blob/master/src/ruby/lib/grpc/errors.rb). Any instance or subclass of `GRPC::BadStatus` thrown in a service implementation will propagate across the wire and be raised as an exception of the same class on the client side. Any other `Error` will be treated as a `GRPC::Unknown`.
 
 ### Configuring an on_error callback
 ```ruby
@@ -249,7 +249,7 @@ end
 
 ### CORS Middleware (for browser clients)
 
-Web Browser clients will only allow HTTP requests to be made to your gRPC-Web API if CORS headers are correctly configured or the request is sameorigin (the gRPC-Web endpoints are hosted on the same domain that served the javascript code). You will need to use a library like [cyu/rack-cors](https://github.com/cyu/rack-cors) to manage CORS if you want to support browsers.
+Web Browser clients will only allow HTTP requests to be made to your gRPC-Web API if CORS headers are correctly configured or the request is same-origin (the gRPC-Web endpoints are hosted on the same domain that served the javascript code). You will need to use a library like [cyu/rack-cors](https://github.com/cyu/rack-cors) to manage CORS if you want to support browsers.
 
 
 ## Contributing
