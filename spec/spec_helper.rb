@@ -16,6 +16,9 @@ require "grpc_web/client/client"
 
 Dir[File.expand_path("./support/**/*.rb", __dir__)].each { require it }
 
+# CI runs the suite once per Rack major, so show which one it got.
+puts "Running against Rack #{Rack.release}"
+
 RSpec.configure do |config|
   # rspec-expectations config goes here. You can use an alternate
   # assertion/expectation library such as wrong or the stdlib/minitest
