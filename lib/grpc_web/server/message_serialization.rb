@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require 'grpc/core/status_codes'
-require 'grpc/errors'
-require 'grpc_web/content_types'
-require 'grpc_web/grpc_web_response'
-require 'grpc_web/grpc_web_request'
-require 'grpc_web/message_frame'
+require "grpc/core/status_codes"
+require "grpc/errors"
+require "grpc_web/content_types"
+require "grpc_web/grpc_web_response"
+require "grpc_web/grpc_web_request"
+require "grpc_web/message_frame"
 
 # Placeholder
 module GRPCWeb::MessageSerialization
@@ -49,7 +49,7 @@ module GRPCWeb::MessageSerialization
         payload = response.body.to_proto
       end
 
-      header_str = generate_headers(::GRPC::Core::StatusCodes::OK, 'OK')
+      header_str = generate_headers(::GRPC::Core::StatusCodes::OK, "OK")
       payload_frame = ::GRPCWeb::MessageFrame.payload_frame(payload)
       header_frame = ::GRPCWeb::MessageFrame.header_frame(header_str)
 
@@ -76,10 +76,10 @@ module GRPCWeb::MessageSerialization
       headers = [
         "grpc-status:#{status}",
         "grpc-message:#{message}",
-        'x-grpc-web:1',
+        "x-grpc-web:1",
       ]
       metadata.each do |name, value|
-        next if %w[grpc-status grpc-message x-grpc-web].include?(name)
+        next if %w(grpc-status grpc-message x-grpc-web).include?(name)
 
         headers << "#{name}:#{value}"
       end

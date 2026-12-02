@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-require 'rack'
-require 'rack/cors'
-require 'grpc-web'
+require "rack"
+require "rack/cors"
+require "grpc-web"
 
 # Used to build a Rack app hosting the HelloService for integration testing.
 module TestGRPCWebApp
-  JS_CLIENT_DIR = File.expand_path('../js-client', __dir__)
+  JS_CLIENT_DIR = File.expand_path("../js-client", __dir__)
 
   def self.build(service_class = TestHelloService)
     grpc_app = GRPCWeb::RackApp.new
@@ -17,13 +17,13 @@ module TestGRPCWebApp
     Rack::Builder.new do
       use Rack::Cors do
         allow do
-          origins '*'
-          resource '*', headers: :any, methods: %i[get post options]
+          origins "*"
+          resource "*", headers: :any, methods: %i(get post options)
         end
       end
       use Rack::Lint
 
-      map '/js-client' do
+      map "/js-client" do
         run static_app
       end
 
