@@ -37,9 +37,9 @@ module GRPCWeb::GRPCRequestProcessor
 
     private
 
-    # Only unary RPCs are supported. Reject streaming RPCs before decoding the request or calling
-    # the handler: the request decoder can't parse a streamed input, and the response serializer
-    # can't encode a streamed output, so either would otherwise end in a 500.
+    # Only unary RPCs are supported. Reject streaming RPCs before decoding the request: the decoder
+    # can't parse a streamed input, and a server-streaming handler would run before the serializer
+    # failed on its streamed output.
     def unsupported_rpc_error(request)
       rpc_desc = request.service.class.rpc_descs[request.service_method.to_sym]
       return if rpc_desc.request_response?
