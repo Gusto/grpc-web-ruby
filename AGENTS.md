@@ -67,7 +67,10 @@ The four integration specs:
   - **Nested actions count:** the list also applies to actions called inside composite actions.
   - **Silent failures:** a disallowed action ends the run in `startup_failure`, which adds no check to the PR, so the PR looks green.
   - **Current workarounds:** zizmor runs on the `zizmorcore/zizmor-action@v0.6.1` tag, with an inline ignore. `release.yml` stays on `rubygems/release-gem` v1.4.2. Dependabot ignores `zizmor-action` entirely and `release-gem` from v1.5.0.
-  - **No SARIF upload:** zizmor uses annotations mode because the org's IP allow list blocks the upload from GitHub-hosted runners.
+  - **No GitHub API from runners:** the org's IP allow list blocks GitHub-hosted runners from this repo's API, even for reads. So zizmor uses annotations mode instead of a SARIF upload, and `release.yml` can't create the GitHub release.
 - **Changelog:** `CHANGELOG.md` lists only user-facing changes: behavior of the shipped code in `lib/`, and gemspec runtime dependencies. Lint, CI, spec, test-client and dev-tooling changes don't go in, and nor do gemspec metadata changes such as authors. Add entries under Unreleased, with a link to the PR. Leave out the commit link, because the squash merge's SHA isn't known until it merges.
-- **Releasing:** bump `lib/grpc_web/version.rb`, turn the changelog's Unreleased heading into the new version and date, merge, and push a `vX.Y.Z` tag. `release.yml` then publishes through RubyGems trusted publishing. CI never exercises `release.yml`.
+- **Releasing:**
+  1. Bump `lib/grpc_web/version.rb`, and turn the changelog's Unreleased heading into `## [X.Y.Z](<compare link>) (<date>)`. The bracketed version is what `github_release` looks for.
+  2. Merge, then push a `vX.Y.Z` tag. `release.yml` publishes the gem through RubyGems trusted publishing. Its `release` environment only deploys from `v*` tags. CI never exercises `release.yml`.
+  3. Once the gem is on RubyGems, run `bundle exec rake github_release` locally (`DRY_RUN=1` previews). It checks the RubyGems gem's SHA-256 and that its files match the tag, then creates the GitHub release with that changelog section as notes and the gem attached.
 - **PR titles:** there's no required format. Nothing enforces the `type(scope): subject` format that semantic-release used.
