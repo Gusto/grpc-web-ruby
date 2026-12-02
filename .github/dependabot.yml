@@ -28,7 +28,6 @@ updates:
       default-days: 7
   - package-ecosystem: "npm"
     directories:
-      - "/"
       - "/spec/js-client-src"
       - "/spec/node-client"
     schedule:
