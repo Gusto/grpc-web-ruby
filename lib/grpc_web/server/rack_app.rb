@@ -26,7 +26,7 @@ class GRPCWeb::RackApp < ::Rack::Builder
     GRPCWeb::ServiceClassValidator.validate(service_class)
     service_config = lazy_init_block || service_or_class
 
-    service_class.rpc_descs.keys.each do |service_method|
+    service_class.rpc_descs.each_key do |service_method|
       add_service_method_to_app(service_class.service_name, service_config, service_method)
     end
   end

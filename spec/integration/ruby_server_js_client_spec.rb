@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "spec_helper"
-
 RSpec.describe "connecting to a ruby server from a javascript client", type: :feature do
   subject(:perform_request) do
     visit(test_page) # Visit a static HTML page that loads the gRPC-Web client JS
@@ -12,15 +10,15 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
 
   # Script to initialize a JS client in the browser and make a request
   let(:js_script) do
-    <<-EOF
+    <<-JS
     var helloService = new #{js_client_class}('http://#{server_host}:#{server.port}', null, null);
     #{js_grpc_call}
-    EOF
+    JS
   end
 
   # JS snippet to make the gRPC-Web call
   let(:js_grpc_call) do
-    <<-EOF
+    <<-JS
     var x = new HelloRequest();
     x.setName('#{name}');
     window.grpcResponse = null;
@@ -28,7 +26,7 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
       window.grpcError = err;
       window.grpcResponse = response;
     });
-    EOF
+    JS
   end
   let(:response) { poll_for_js_result("window.grpcResponse && window.grpcResponse.toObject()") }
   # grpc-web 2.x reports errors as RpcError, an Error subclass whose message is not enumerable,
@@ -63,13 +61,13 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
     result
   end
 
-  shared_context "javascript integration" do
+  shared_examples "javascript integration" do
     it "returns the expected response from the service" do
       perform_request
       expect(response).to eq("message" => "Hello #{name}")
     end
 
-    context "for a method that raises a standard gRPC error" do
+    context "when the method raises a standard gRPC error" do
       let(:service) do
         Class.new(TestHelloService) do
           def say_hello(_request, _metadata = nil)
@@ -84,7 +82,7 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
       end
     end
 
-    context "for a method that raises a custom error" do
+    context "when the method raises a custom error" do
       let(:service) do
         Class.new(TestHelloService) do
           def say_hello(_request, _metadata = nil)
@@ -99,16 +97,16 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
       end
     end
 
-    context "for a method with empty request and response protos" do
+    context "when calling a method with empty request and response protos" do
       let(:js_grpc_call) do
-        <<-EOF
+        <<-JS
         var x = new EmptyRequest();
         window.grpcResponse = null;
         helloService.sayNothing(x, {}, function(err, response){
           window.grpcError = err;
           window.grpcResponse = response;
         });
-        EOF
+        JS
       end
 
       it "returns the expected response from the service" do
@@ -129,7 +127,7 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
       perform_request
     end
 
-    include_context "javascript integration"
+    include_examples "javascript integration"
   end
 
   context "with application/grpc-web+proto format" do
@@ -143,6 +141,6 @@ RSpec.describe "connecting to a ruby server from a javascript client", type: :fe
       perform_request
     end
 
-    include_context "javascript integration"
+    include_examples "javascript integration"
   end
 end

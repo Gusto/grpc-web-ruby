@@ -152,6 +152,44 @@ RSpec.describe ::GRPCWeb::GRPCRequestProcessor do
     end
   end
 
+  # The handler for an RPC named Send is #send, which shadows Object#send.
+  describe "#process with an RPC named Send" do
+    subject(:process) { described_class.process(request) }
+
+    let(:service) do
+      Class.new do
+        include ::GRPC::GenericService
+
+        self.marshal_class_method = :encode
+        self.unmarshal_class_method = :decode
+        self.service_name = "TestSendService"
+
+        rpc :Send, Google::Protobuf::StringValue, Google::Protobuf::StringValue
+
+        def send(request, _call = nil)
+          Google::Protobuf::StringValue.new(value: "sent #{request.value}")
+        end
+      end.new
+    end
+    let(:request) do
+      message = Google::Protobuf::StringValue.encode(Google::Protobuf::StringValue.new(value: "it"))
+      body = ::GRPCWeb::MessageFraming.pack_frames([::GRPCWeb::MessageFrame.payload_frame(message)])
+      ::GRPCWeb::GRPCWebRequest.new(
+        service,
+        :Send,
+        ::GRPCWeb::ContentTypes::PROTO_CONTENT_TYPE,
+        "*/*",
+        body,
+      )
+    end
+
+    it "calls the handler with the request" do
+      payloads = ::GRPCWeb::MessageFraming.unpack_frames(process.body).select(&:payload?)
+      values = payloads.map { Google::Protobuf::StringValue.decode(it.body).value }
+      expect(values).to eq(["sent it"])
+    end
+  end
+
   describe "#process with a streaming RPC" do
     subject(:process) { described_class.process(request) }
 

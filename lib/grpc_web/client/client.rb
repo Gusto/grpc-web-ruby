@@ -26,10 +26,12 @@ class GRPCWeb::Client
 
   def define_rpc_method(rpc_method, rpc_desc)
     ruby_method = ::GRPC::GenericService.underscore(rpc_method.to_s).to_sym
+    # rubocop:disable Gusto/NoMetaprogramming -- the methods come from the service's rpc_descs
     define_singleton_method(ruby_method) do |params = {}, metadata = {}|
       uri = endpoint_uri(rpc_desc)
       ::GRPCWeb::ClientExecutor.request(uri, rpc_desc, params, metadata)
     end
+    # rubocop:enable Gusto/NoMetaprogramming
   end
 
   def endpoint_uri(rpc_desc)

@@ -12,7 +12,7 @@ The `grpc-web` gem. It serves gRPC-Web endpoints for Ruby gRPC services as a Rac
 - **Generate code only:** `bundle exec rake compile_protos`, or `compile_protos_ruby`, `compile_protos_js` or `compile_protos_ts` separately. These also run in Docker, in the `protoc` service. That image is linux/amd64 only, so it runs under emulation on Apple Silicon.
 - **Unit specs on the host:** generate the Ruby protos once with `bundle exec rake compile_protos_ruby`, then run `bundle exec rspec spec/unit`, or a single example with `bundle exec rspec spec/unit/grpc_web/server/rack_handler_spec.rb:42`. Prefix either with `BUNDLE_GEMFILE=gemfiles/rack_2/Gemfile` for Rack 2. Even unit specs need the protos, because `spec_helper.rb` loads all of `spec/support`, which requires the generated `hello_services_pb`.
 - **Integration specs:** only inside Compose, since they reach the `envoy`, `selenium` and `ruby` services by hostname. After `bundle exec rake compile`, run `docker compose run --rm --use-aliases ruby bundle exec rspec spec/integration/<file>_spec.rb`. Add `-e BUNDLE_GEMFILE=gemfiles/rack_2/Gemfile` before `ruby` for Rack 2.
-- **Lint:** `bundle exec rubocop`. CI doesn't run it. The config inherits `rubocop-gusto` and enforces double-quoted strings, with the Sorbet department disabled. Regenerate the todo with `bundle exec rubocop --auto-gen-config --auto-gen-only-exclude --exclude-limit 10000`.
+- **Lint:** `bundle exec rubocop`. CI doesn't run it. The config inherits `rubocop-gusto` and enforces double-quoted strings, with the Sorbet department disabled. There's no todo file: fix new offenses, or disable the cop inline or in `.rubocop.yml` with the reason.
 - **Workflow changes:** check them with `actionlint` and `zizmor .`.
 
 ## Architecture
