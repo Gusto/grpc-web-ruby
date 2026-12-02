@@ -60,7 +60,8 @@ The test services live in `spec/support`. `TestHelloService` implements the gene
 
 ## Version coupling and gotchas
 
-- **`protoc-gen-js` and `google-protobuf`:** `Dockerfile.protoc` installs the `protoc-gen-js` version that both client `yarn.lock` files resolve for `google-protobuf`, and the build fails if they differ. Dependabot's `google-protobuf` group (`group-by: dependency-name`) bumps both lockfiles in one PR. The `protoc-gen-grpc-web` plugin version is pinned separately in `Dockerfile.protoc`, and nothing keeps it in step with the `grpc-web` npm runtime.
+- **`protoc-gen-js` and `google-protobuf`:** `Dockerfile.protoc` installs the `protoc-gen-js` version that both client `yarn.lock` files resolve for `google-protobuf`, and the build fails if they differ. Dependabot's `google-protobuf` group (`group-by: dependency-name`) bumps both lockfiles in one PR. The `protoc-gen-grpc-web` plugin version is pinned separately in `Dockerfile.protoc`, and nothing keeps it in step with the `grpc-web` npm runtime. `protoc-gen-js` is installed with `--allow-scripts=protoc-gen-js`, because its postinstall script downloads the plugin binary.
+- **Node and gems in the images:** both images install Node from NodeSource with `docker/install-node.sh`, which holds the Node major version. The `ruby` image runs `bundle install`, so the specs run against the versions in `Gemfile.lock`.
 - **`grpc-web` 2.x errors:** they're `RpcError`, an `Error` subclass whose `message` isn't enumerable. WebDriver drops non-enumerable properties, so `ruby_server_js_client_spec.rb` copies out `code`, `message` and `metadata` explicitly.
 - **Root `package.json`:** it exists only for `packageManager`. Corepack uses it to pin Yarn for `spec/js-client-src` and `spec/node-client`. There's no root JS project.
 - **Dev dependencies:** they go in the gemspec (`add_development_dependency`), not the `Gemfile`.

@@ -22,4 +22,8 @@ module.exports = {
   optimization: {
     minimize: false
   },
+  // A test fixture, not a website, so webpack's size budget doesn't apply.
+  performance: {
+    hints: false
+  },
 };
