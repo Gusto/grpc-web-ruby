@@ -28,6 +28,11 @@ gRPC-Web is a variation of the gRPC protocol adapted to function over an HTTP/1 
 1. application/grpc-web-text (base64 encoded)
 1. application/grpc-web-text+proto (base64 encoded)
 
+#### Supported RPC Types
+Only unary RPCs are supported. A call to a streaming RPC (server, client or bidirectional streaming)
+gets an `UNIMPLEMENTED` gRPC status without its handler being called. Server streaming support is
+tracked in [#94](https://github.com/Gusto/grpc-web-ruby/issues/94).
+
 #### Integration testing
 
 gRPC-Web Ruby includes integration tests between the following implementations of gRPC-Web:
