@@ -29,7 +29,6 @@ def protoc(output_opts)
   sh [
     "docker compose run --rm --remove-orphans --entrypoint protoc protoc",
     "--plugin=protoc-gen-js=/usr/lib/node_modules/protoc-gen-js/bin/protoc-gen-js",
-    "--plugin=protoc-gen-ts=/usr/bin/protoc-gen-ts",
     "--plugin=protoc-gen-grpc-web=/usr/local/bin/protoc-gen-grpc-web",
     "--plugin=protoc-gen-grpc-ruby=/usr/local/bin/grpc_tools_ruby_protoc_plugin",
     output_opts,
@@ -60,7 +59,7 @@ end
 task :compile_protos_ts do
   protoc %w(
     --js_out=import_style=commonjs,binary:/defs/pb-ts
-    --ts_out=service=grpc-web:/defs/pb-ts
+    --grpc-web_out=import_style=typescript,mode=grpcweb:/defs/pb-ts
   )
 end
 
