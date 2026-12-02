@@ -44,7 +44,14 @@ RSpec.describe 'connecting to a ruby server from a javascript client', type: :fe
   end
 
   let(:response) { poll_for_js_result('window.grpcResponse && window.grpcResponse.toObject()') }
-  let(:js_error) { poll_for_js_result('window.grpcError') }
+  # grpc-web 2.x reports errors as RpcError, an Error subclass whose message is not enumerable,
+  # so WebDriver drops it when it serializes the object. Copy out the fields the specs check.
+  let(:js_error) do
+    poll_for_js_result(
+      'window.grpcError && {code: window.grpcError.code, message: window.grpcError.message, ' \
+      'metadata: window.grpcError.metadata}',
+    )
+  end
 
   let(:service) { TestHelloService }
   let(:rack_app) { TestGRPCWebApp.build(service) }
