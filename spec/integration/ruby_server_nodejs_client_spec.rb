@@ -52,7 +52,7 @@ RSpec.describe "connecting to a ruby server from a nodejs client", type: :featur
     end
 
     it "raises an error" do
-      expect(result["error"]).to include("grpc-message" => ["Test message"], "grpc-status" => ["3"])
+      expect(result["error"]).to eq("code" => 3, "message" => "Test message")
     end
   end
 
@@ -66,10 +66,7 @@ RSpec.describe "connecting to a ruby server from a nodejs client", type: :featur
     end
 
     it "raises an error" do
-      expect(result["error"]).to include(
-        "grpc-message" => ["RuntimeError: Some random error"],
-        "grpc-status" => ["2"],
-      )
+      expect(result["error"]).to eq("code" => 2, "message" => "RuntimeError: Some random error")
     end
   end
 

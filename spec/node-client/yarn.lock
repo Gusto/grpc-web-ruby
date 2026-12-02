@@ -5,26 +5,6 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
-"@improbable-eng/grpc-web-node-http-transport@npm:0.15.0":
-  version: 0.15.0
-  resolution: "@improbable-eng/grpc-web-node-http-transport@npm:0.15.0"
-  peerDependencies:
-    "@improbable-eng/grpc-web": ">=0.13.0"
-  checksum: 10c0/3a33cbc8b5182fa7caed005fe09eadb6018dcbbd981bbd49fd512a6b82275c329e945aadce394125e17708949aac951ac3235925df32f841c62adceb24f16762
-  languageName: node
-  linkType: hard
-
-"@improbable-eng/grpc-web@npm:0.15.0":
-  version: 0.15.0
-  resolution: "@improbable-eng/grpc-web@npm:0.15.0"
-  dependencies:
-    browser-headers: "npm:^0.4.1"
-  peerDependencies:
-    google-protobuf: ^3.14.0
-  checksum: 10c0/98949a73bf98a54e5df02a3a13e3dadad83a610a35ed57600e566a842777e02bec71de413e42a7728267a38c5ccf30af67fe516486e68546c2701e95d2446f5c
-  languageName: node
-  linkType: hard
-
 "@types/google-protobuf@npm:^3.15.12":
   version: 3.15.12
   resolution: "@types/google-protobuf@npm:3.15.12"
@@ -41,13 +21,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"browser-headers@npm:^0.4.1":
-  version: 0.4.1
-  resolution: "browser-headers@npm:0.4.1"
-  checksum: 10c0/3b08864bb955b295ab3dd6ab775c7798096c2e85486571803b4070ec484de83ccceebe531a8b00d5daf4463fada5e7ca18cd1a71cc1ee0dfdbab705332318cef
-  languageName: node
-  linkType: hard
-
 "google-protobuf@npm:^4.0.3":
   version: 4.0.3
   resolution: "google-protobuf@npm:4.0.3"
@@ -59,14 +32,21 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "grpc-web-node-ts-client@workspace:."
   dependencies:
-    "@improbable-eng/grpc-web": "npm:0.15.0"
-    "@improbable-eng/grpc-web-node-http-transport": "npm:0.15.0"
     "@types/google-protobuf": "npm:^3.15.12"
     "@types/node": "npm:^26.6.7"
     google-protobuf: "npm:^4.0.3"
+    grpc-web: "npm:^2.1.1"
     typescript: "npm:^5.8.3"
+    xhr2: "npm:^0.2.1"
   languageName: unknown
   linkType: soft
+
+"grpc-web@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "grpc-web@npm:2.1.1"
+  checksum: 10c0/972548074f778eb78ecc5ec4b3cb30182e7c68dd7648c51e11a8a91ed9faa8e544b1377d95876e0d5bcdd5b6df78131cd808823c1d55cfa31f508f0d5ebc5147
+  languageName: node
+  linkType: hard
 
 "typescript@npm:^5.8.3":
   version: 5.9.3
@@ -92,5 +72,12 @@ __metadata:
   version: 8.9.0
   resolution: "undici-types@npm:8.9.0"
   checksum: 10c0/51c712c20c087368f62c6fc0f2bc49fa76bfe5dec28ff01584bb677ff29b0622569783c02d43e151143808c48c0503f804093bd2c491b10f2a830138034cb451
+  languageName: node
+  linkType: hard
+
+"xhr2@npm:^0.2.1":
+  version: 0.2.1
+  resolution: "xhr2@npm:0.2.1"
+  checksum: 10c0/eebe95bd0ae9087da9b4dda636abee1f30cf9b424fbe8ebd0c7dcfd9be5db3e4aa634cf1837fa3e82b486aace9396a2dbf6be2dc8084862c8239dccec4e16dca
   languageName: node
   linkType: hard
