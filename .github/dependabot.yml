@@ -11,7 +11,9 @@ updates:
       bundler:
         patterns:
           - "*"
-    # Moving to a new Rack major is a deliberate change, and gemfiles/rack_2 has to stay on Rack 2.
+    # Only edit lockfiles. The ignore below alone let Dependabot widen gemfiles/rack_2's rack pin (#137).
+    versioning-strategy: lockfile-only
+    # Moving Gemfile.lock to a new Rack major is a deliberate change.
     ignore:
       - dependency-name: "rack"
         update-types: ["version-update:semver-major"]
