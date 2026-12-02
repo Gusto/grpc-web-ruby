@@ -11,11 +11,16 @@ updates:
       bundler:
         patterns:
           - "*"
-    # Only edit lockfiles. The ignore below alone let Dependabot widen gemfiles/rack_2's rack pin (#137).
+    # Only edit lockfiles. The rack ignore below alone let Dependabot widen gemfiles/rack_2's rack pin (#137).
     versioning-strategy: lockfile-only
     # Moving Gemfile.lock to a new Rack major is a deliberate change.
     ignore:
       - dependency-name: "rack"
+        update-types: ["version-update:semver-major"]
+      # rack-cors 3 and rackup 2 need Rack 3, and Dependabot moves gemfiles/rack_2's rack with them (#140).
+      - dependency-name: "rack-cors"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "rackup"
         update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 7
