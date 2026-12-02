@@ -66,7 +66,7 @@ RSpec.describe(::GRPCWeb::RackHandler) do
         expect(call).to eq(
           [
             404,
-            { "content-type" => "text/plain", "x-cascade" => "pass" },
+            { "content-type" => "text/plain", ::GRPCWeb::RackHandler::X_CASCADE_HEADER => "pass" },
             ["Not Found: #{path_info}"],
           ],
         )
@@ -135,6 +135,21 @@ RSpec.describe(::GRPCWeb::RackHandler) do
           ["Request failed with an unexpected error."],
         ],
       )
+    end
+  end
+
+  describe ".x_cascade_header" do
+    it "uses the capitalized name under Rack 2, where Rails looks for it" do
+      expect(described_class.x_cascade_header("2.2.26")).to eq("X-Cascade")
+    end
+
+    it "uses the lowercase name under Rack 3" do
+      expect(described_class.x_cascade_header("3.0.0")).to eq("x-cascade")
+    end
+
+    it "is chosen for the loaded Rack version" do
+      expected = described_class.x_cascade_header(Rack::RELEASE)
+      expect(::GRPCWeb::RackHandler::X_CASCADE_HEADER).to eq(expected)
     end
   end
 end
